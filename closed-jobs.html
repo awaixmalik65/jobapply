@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKLI Careers — Previous Advertisements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1729;--muted:#64748b;--line:#e7ebf2;--bg:#f5f7fb;--card:#fff;
+    --brand:#2563eb;--brand-dark:#1d4ed8;--brand-soft:#eff4ff;
+    --shadow:0 1px 2px rgba(15,23,41,.04),0 8px 24px rgba(15,23,41,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  button{font-family:inherit}
+
+  /* Nav */
+  nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .nav-inner{display:flex;align-items:center;gap:36px;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#60a5fa);display:grid;place-items:center;color:#fff;font-size:15px}
+  .logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:1px}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:#475569}
+  .nav-links a{padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--brand)}
+  .nav-links a.active{color:var(--ink);font-weight:700;border-bottom-color:var(--brand)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .btn-login{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-login:hover{border-color:#cbd5e1}
+  .btn-signup{height:40px;padding:0 20px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-signup:hover{background:var(--brand-dark)}
+  @media(max-width:960px){ .nav-links{display:none} }
+
+  /* Page head */
+  .page-head{margin:26px 0 14px}
+  .page-head h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .page-head p{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  /* Filters */
+  .filters{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px;margin-top:6px}
+  .frow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .search{flex:1;min-width:240px;display:flex;align-items:center;gap:9px;padding:0 14px;height:46px;border:1px solid var(--line);border-radius:10px}
+  .search input{border:0;outline:0;flex:1;font:inherit;font-size:14px;background:transparent}
+  .search input::placeholder{color:#94a3b8}
+  .fsel{position:relative;min-width:170px}
+  .fsel label{position:absolute;top:6px;left:14px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;pointer-events:none}
+  .fsel select{width:100%;height:56px;padding:20px 34px 6px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff;appearance:none;cursor:pointer;outline:none}
+  .fsel select:focus{border-color:var(--brand)}
+  .fsel .car{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#94a3b8;pointer-events:none}
+  .result-line{margin-top:12px;font-size:13px;color:var(--muted)}
+  .result-line b{color:var(--ink)}
+  .result-line .clr{color:var(--brand);font-weight:700;cursor:pointer;margin-left:8px}
+
+  /* Ad cards — same visual language as current advertisements */
+  .ads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:20px 0 60px}
+  .ad{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3.4;background:#0f172a}
+  .ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35)}
+  .ad .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0) 30%,rgba(2,6,23,.55) 62%,rgba(2,6,23,.92) 100%)}
+  .ad .content{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+  .ad .tag{position:absolute;top:16px;left:16px;font-size:11px;font-weight:700;background:rgba(255,255,255,.22);backdrop-filter:blur(4px);padding:5px 11px;border-radius:99px}
+  .ad .closebadge{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:700;background:rgba(239,68,68,.9);padding:4px 10px;border-radius:99px}
+  .ad h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .ad .meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;font-size:11.5px;color:#e2e8f0}
+  .ad .meta span{display:inline-flex;align-items:center;gap:5px}
+  .ad-actions{display:flex;gap:9px}
+  .ad-actions button{flex:1;height:40px;border-radius:10px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn-pdf{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);backdrop-filter:blur(4px);color:#fff}
+  .btn-pdf:hover{background:rgba(255,255,255,.26)}
+
+  .empty{padding:60px 24px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav><div class="wrap nav-inner">
+  <div class="logo"><span class="logo-mark">◆</span><span>PKLI&amp;RC<small>Careers Portal</small></span></div>
+  <div class="nav-links">
+    <a href="pkli-careers.html" class="active">Find Jobs</a>
+    <a href="#">Profile Builder</a>
+    <a href="#">My Applications</a>
+    <a href="#">Profile Overview</a>
+  </div>
+  <div class="nav-right"><button class="btn-login">Log in</button><button class="btn-signup">Sign up</button></div>
+</div></nav>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <h1>Previous Advertisements</h1>
+    <p>Archived recruitment drives that have already closed — view the original advertisement PDF for reference.</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <div class="frow">
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" placeholder="Search advertisement title…" oninput="applyFilters()">
+      </div>
+      <div class="fsel">
+        <label>Location</label>
+        <select id="fLoc" onchange="applyFilters()"></select>
+        <span class="car"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+      </div>
+    </div>
+    <div class="result-line" id="resultLine"></div>
+  </div>
+
+  <div class="ads-grid" id="adsGrid"></div>
+</div>
+
+<script src="jobs-data.js"></script>
+<script>
+function fillSelect(el,opts,all="All"){ el.innerHTML=`<option value="">${all}</option>`+opts.map(o=>`<option>${o}</option>`).join(''); }
+fillSelect(document.getElementById('fLoc'), [...new Set(closedAds.map(a=>a.loc))], "All locations");
+
+function filtered(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const loc=document.getElementById('fLoc').value;
+  return closedAds.filter(a=>(!loc||a.loc===loc)&&(!q||a.title.toLowerCase().includes(q)));
+}
+function renderGrid(items){
+  const box=document.getElementById('adsGrid');
+  box.innerHTML = items.length ? items.map(a=>`
+    <div class="ad">
+      <img src="${a.img}" alt="${a.title}">
+      <div class="overlay"></div>
+      <span class="tag">📍 ${a.loc}</span>
+      <span class="closebadge">CLOSED</span>
+      <div class="content">
+        <h3>${a.title}</h3>
+        <div class="meta"><span>🧑‍💼 ${a.positions} positions</span><span>🚫 Closed on ${a.closed}</span></div>
+        <div class="ad-actions">
+          <button class="btn-pdf" onclick="viewAd('${a.pdf}')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            View Ad</button>
+        </div>
+      </div>
+    </div>`).join('') : `<div class="empty">No previous advertisements match these filters.</div>`;
+}
+function applyFilters(){
+  const items=filtered();
+  const loc=document.getElementById('fLoc').value;
+  document.getElementById('resultLine').innerHTML=
+    `<b>${items.length}</b> advertisement${items.length!==1?'s':''} found`+
+    (loc?` in <b>${loc}</b> <span class="clr" onclick="resetFilters()">Clear ✕</span>`:'');
+  renderGrid(items);
+}
+function resetFilters(){ document.getElementById('q').value=''; document.getElementById('fLoc').value=''; applyFilters(); }
+function viewAd(pdf){ window.open(pdf,'_blank'); }
+
+applyFilters();
+</script>
+</body>
+</html>

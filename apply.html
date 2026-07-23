@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — PKLI Careers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1729;--muted:#64748b;--line:#e7ebf2;--bg:#f5f7fb;--card:#fff;
+    --brand:#2563eb;--brand-dark:#1d4ed8;--brand-soft:#eff4ff;
+    --green:#16a34a;--green-soft:#f0fdf4;--red:#dc2626;--red-soft:#fef2f2;--amber:#f59e0b;--amber-soft:#fffbeb;
+    --violet:#7c3aed;--violet-soft:#f5f3ff;
+    --shadow:0 1px 2px rgba(15,23,41,.04),0 8px 24px rgba(15,23,41,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  button,input{font-family:inherit}
+
+  /* Nav */
+  nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .nav-inner{display:flex;align-items:center;gap:36px;height:66px;max-width:1140px;margin:0 auto;padding:0 24px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#60a5fa);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+  .logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:1px}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:#475569}
+  .nav-links a{padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--brand)}
+  .nav-links a.active{color:var(--ink);font-weight:700;border-bottom-color:var(--brand)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .btn-login{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-login:hover{border-color:#cbd5e1}
+  .btn-signup{height:40px;padding:0 20px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-signup:hover{background:var(--brand-dark)}
+
+  /* Hero recap */
+  .hero{margin-top:22px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(115deg,#1e40af,var(--brand) 60%,#3b82f6);color:#fff;padding:24px 28px}
+  .hero h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .hero .dept{font-size:13.5px;color:#dbeafe;margin-top:4px}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .hero .chip{font-size:12px;font-weight:600;background:rgba(255,255,255,.16);padding:6px 11px;border-radius:8px}
+
+  /* Section card */
+  .section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:20px;overflow:hidden}
+  .section .shead{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  .section .shead .ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .section .shead h2{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .section .shead p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .section .sbody{padding:22px 24px}
+
+  /* Requirement cards (education+experience per option, and documents) */
+  .opt-label{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin:14px 2px 8px}
+  .opt-label:first-child{margin-top:2px}
+
+  .rq-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .rq-card{border:1px solid var(--line);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:6px}
+  .rq-card .rq-top{display:flex;align-items:center;gap:7px}
+  .rq-card .rq-ic{width:21px;height:21px;border-radius:6px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:10.5px;flex:none}
+  .rq-card .rq-name{font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .rq-card .rq-line{font-size:10.5px;color:#334155;line-height:1.4;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .rq-card .rq-line b{display:block;color:var(--muted);font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:1px}
+  .rq-card .rq-badge{font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:6px;align-self:flex-start}
+  .rq-card .rq-badge.must{background:var(--red-soft);color:var(--red)}
+  .rq-card .rq-badge.opt{background:var(--green-soft);color:var(--green)}
+  .rq-card .golink{margin-top:auto;font-size:9.5px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:4px}
+  .rq-card .golink:hover{text-decoration:underline}
+
+  @media(max-width:980px){ .rq-grid{grid-template-columns:repeat(4,1fr)} }
+  @media(max-width:760px){ .rq-grid{grid-template-columns:repeat(3,1fr)} }
+  @media(max-width:560px){ .rq-grid{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:400px){ .rq-grid{grid-template-columns:1fr} }
+
+  /* Two column layout */
+  .cols{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start;margin-top:20px}
+  .col-right{position:sticky;top:86px;display:flex;flex-direction:column;gap:20px}
+  .col-right .section{margin-top:0}
+
+  /* Payment instructions (compact — right column) */
+  .pay-soon{display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:9px;background:var(--amber-soft);border:1px solid #fde68a;font-size:11.5px;color:#92400e;margin-bottom:14px}
+  .pay-soon b{color:#78350f}
+
+  .fee-line{font-size:12.5px;color:#475569;margin-bottom:12px;line-height:1.55}
+  .fee-line b{color:var(--ink)}
+
+  .bank{border:1px solid #93c5fd;background:var(--brand-soft);border-radius:12px;padding:12px 14px}
+  .bank .bt{font-size:12px;font-weight:800;color:var(--brand-dark);display:flex;align-items:center;gap:7px}
+  .bank .bl{font-size:11.5px;color:#334155;margin-top:6px;line-height:1.55;word-break:break-word}
+  .bank .bl b{color:var(--ink);font-weight:700}
+
+  .warn-note{display:flex;gap:8px;padding:10px 12px;border-radius:10px;background:var(--red-soft);border:1px solid #fecaca;margin-top:10px;font-size:11px;color:#991b1b;line-height:1.5}
+  .exempt-note{display:flex;gap:8px;padding:10px 12px;border-radius:10px;background:var(--green-soft);border:1px solid #bbf7d0;margin-top:10px;font-size:11px;color:#166534;line-height:1.55}
+  .exempt-note b{color:#14532d}
+
+  .contact-row{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+  .contact-row .ci{display:flex;gap:8px;align-items:center;font-size:11.5px;color:#475569}
+  .contact-row .ci b{color:var(--ink)}
+
+  /* Form */
+  .fld{margin-bottom:16px}
+  .fld label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:7px}
+  .fld .req{color:var(--red)}
+  .fld .inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;height:46px;padding:0 14px;background:#fff}
+  .fld .inp span{color:var(--muted);font-size:13.5px;font-weight:600;margin-right:6px}
+  .fld .inp input{border:0;outline:0;flex:1;font-size:14px;background:transparent;color:var(--ink)}
+  .fld .inp:focus-within{border-color:var(--brand)}
+  .frow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  .drop{border:1.5px dashed #cbd5e1;border-radius:12px;padding:20px 14px;text-align:center;cursor:pointer;transition:.15s;background:#fafbfc}
+  .drop:hover{border-color:var(--brand);background:var(--brand-soft)}
+  .drop.over{border-color:var(--brand);background:var(--brand-soft)}
+  .drop.filled{border-color:#86efac;background:var(--green-soft)}
+  .drop .di{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 9px}
+  .drop.filled .di{background:#dcfce7;color:var(--green)}
+  .drop .dtxt{font-size:12.5px;font-weight:700}
+  .drop .dsub{font-size:11px;color:var(--muted);margin-top:3px}
+  .drop.filled .dtxt{color:#166534}
+
+  .confirm-box{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;margin-top:6px}
+  .confirm-box input{width:19px;height:19px;flex:none;margin-top:1px;accent-color:var(--brand);cursor:pointer}
+  .confirm-box label{font-size:13px;color:#334155;line-height:1.55;cursor:pointer}
+  .confirm-box label b{color:var(--ink)}
+
+  .submit-row{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .btn-submit{width:100%;height:50px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:.15s}
+  .btn-submit:hover:not(:disabled){background:var(--brand-dark)}
+  .btn-submit:disabled{background:#cbd5e1;cursor:not-allowed}
+  .disable-reason{font-size:12px;color:var(--red);font-weight:600;text-align:center}
+  .disable-reason.ok{color:var(--green);font-weight:700}
+
+  .foot-space{height:50px}
+
+  @media(max-width:960px){
+    .cols{grid-template-columns:1fr}
+    .col-right{position:static}
+    .nav-links{display:none}
+  }
+  @media(max-width:640px){
+    .frow2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <div class="logo"><span class="logo-mark">◆</span><span>PKLI&amp;RC<small>Careers Portal</small></span></div>
+  <div class="nav-links">
+    <a href="pkli-careers.html" class="active">Find Jobs</a>
+    <a href="#">Profile Builder</a>
+    <a href="#">My Applications</a>
+    <a href="#">Profile Overview</a>
+  </div>
+  <div class="nav-right"><button class="btn-login">Log in</button><button class="btn-signup">Sign up</button></div>
+</div></nav>
+
+<div class="wrap">
+
+  <!-- JOB RECAP -->
+  <div class="hero" id="hero"></div>
+
+  <!-- REQUIRED DETAILS -->
+  <section class="section">
+    <div class="shead">
+      <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M12 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4"/></svg></div>
+      <div><h2>Please add following details before applying</h2><p>Qualification, experience, and documents needed for this position</p></div>
+    </div>
+    <div class="sbody" id="reqBody"></div>
+  </section>
+
+  <!-- TWO COLUMN: FORM + INSTRUCTIONS -->
+  <div class="cols">
+    <div class="col-left">
+      <section class="section" style="margin-top:0">
+        <div class="shead">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+          <div><h2>Application Form</h2><p>Salary expectations and required uploads</p></div>
+        </div>
+        <div class="sbody">
+          <div class="frow2">
+            <div class="fld">
+              <label>Current Salary (PKR) <span class="req">*</span></label>
+              <div class="inp"><span>Rs.</span><input type="number" min="0" id="curSalary" placeholder="e.g. 85,000" oninput="refreshSubmit()"></div>
+            </div>
+            <div class="fld">
+              <label>Expected Salary (PKR) <span class="req">*</span></label>
+              <div class="inp"><span>Rs.</span><input type="number" min="0" id="expSalary" placeholder="e.g. 110,000" oninput="refreshSubmit()"></div>
+            </div>
+          </div>
+
+          <div class="frow2">
+            <div class="fld">
+              <label>Upload Resume / CV <span class="req">*</span></label>
+              <div class="drop" id="dropResume" onclick="document.getElementById('fileResume').click()">
+                <div class="di"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0-12 4 4m-4-4-4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+                <div class="dtxt" id="dropResumeTxt">Click to upload resume</div>
+                <div class="dsub">PDF or DOC, max 5MB</div>
+              </div>
+              <input type="file" id="fileResume" accept=".pdf,.doc,.docx" style="display:none" onchange="onFile('fileResume','dropResume','dropResumeTxt','Resume')">
+            </div>
+            <div class="fld" id="proofField">
+              <label id="proofLabel">Upload Proof of Payment <span class="req">*</span></label>
+              <div class="drop" id="dropProof" onclick="document.getElementById('fileProof').click()">
+                <div class="di"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0-12 4 4m-4-4-4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+                <div class="dtxt" id="dropProofTxt">Click to upload deposit slip</div>
+                <div class="dsub" id="dropProofSub">PDF or image, max 5MB</div>
+              </div>
+              <input type="file" id="fileProof" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="onFile('fileProof','dropProof','dropProofTxt','Proof of payment')">
+            </div>
+          </div>
+
+          <div class="confirm-box">
+            <input type="checkbox" id="confirmChk" onchange="refreshSubmit()">
+            <label for="confirmChk"><b>I confirm all information provided is correct.</b> In case of any false information, my application will be rejected.</label>
+          </div>
+
+          <div class="submit-row">
+            <button class="btn-submit" id="btnSubmit" disabled onclick="onSubmit(event)">Submit Application</button>
+            <div class="disable-reason" id="disableReason"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <!-- PAYMENT INSTRUCTIONS (compact) -->
+      <section class="section" style="margin-top:0">
+        <div class="shead">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+          <div><h2>Payment Instructions</h2><p>How and where to pay</p></div>
+        </div>
+        <div class="sbody" id="feeBody"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot-space"></div>
+</div>
+
+<script src="jobs-data.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const jobId = Number(params.get('job') || 0);
+const job = jobs.find(j=>j.id===jobId) || jobs[0];
+let files = { resume:null, proof:null };
+
+function renderHero(){
+  document.getElementById('hero').innerHTML = `
+    <h1>${job.title}</h1>
+    <div class="dept">${job.department} · ${job.subDept}</div>
+    <div class="chips">
+      <span class="chip">📍 ${job.location}, ${job.city}</span>
+      <span class="chip">💼 ${job.type}</span>
+      <span class="chip">⏳ Apply by ${job.closing}</span>
+    </div>`;
+  document.title = `Apply — ${job.title} | PKLI Careers`;
+}
+
+/* ---------------- REQUIRED DETAILS (education/experience + documents) ---------------- */
+const docIcons = {
+  noc:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>',
+  license:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>',
+  cert:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>',
+  ref:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+};
+
+function renderRequirements(){
+  const optionCards = job.pathways.map((pw,i) => `
+    <div class="rq-card">
+      <div class="rq-top"><div class="rq-ic">🎓</div><div class="rq-name">Option ${i+1}</div></div>
+      <div class="rq-line"><b>Education</b>${pw.qualification.join('; ')}</div>
+      <div class="rq-line"><b>Experience</b>${pw.experience.join(' ').replace(/<[^>]+>/g,'')}</div>
+      <a href="#" class="golink">Go to this tab →</a>
+    </div>`).join('');
+
+  const docCards = job.documents.map(d => `
+    <div class="rq-card">
+      <div class="rq-top"><div class="rq-ic">${docIcons[d.icon]||docIcons.cert}</div><div class="rq-name">${d.title}</div></div>
+      <div class="rq-line">${d.desc}${d.list?' '+d.list.join(', '):''}</div>
+      <span class="rq-badge ${d.badge==='Required'?'must':'opt'}">${d.badge}</span>
+      <a href="#" class="golink">Go to this tab →</a>
+    </div>`).join('');
+
+  document.getElementById('reqBody').innerHTML =
+    `<div class="opt-label">Education &amp; Experience (meet any one option), plus documents (NOC, licenses, trainings, references, etc.)</div>
+     <div class="rq-grid">${optionCards}${docCards}</div>`;
+}
+
+/* ---------------- PAYMENT INSTRUCTIONS (compact) ---------------- */
+const BANKS = [
+  { key:'Lahore', name:'Lahore positions', acc:'6580008550400058', iban:'PK51BPUN6580008550400058' },
+  { key:'Rawalpindi', name:'Rawalpindi positions', acc:'6780008550400047', iban:'PK08BPUN6780008550400047' },
+  { key:'Filter Clinic', name:'PKLI Filter Clinics Directorate positions', acc:'6580008550400038', iban:'PK09BPUN6580008550400038' },
+];
+
+function renderFee(){
+  const fee = job.isDoctor ? 'Rs. 3,000/-' : 'Rs. 1,000/-';
+  const isStaffNurse = !!job.isStaffNurse;
+  const b = BANKS.find(x=>x.key===job.feeLocation) || BANKS[0];
+
+  const soonNote = `<div class="pay-soon">💳 <b>Online payment coming soon</b> — pay via bank deposit / transfer for now.</div>`;
+
+  const feeLine = isStaffNurse
+    ? `<div class="fee-line">Staff Nurse applicants are <b>exempt</b> from the processing fee.</div>`
+    : `<div class="fee-line">Non-refundable fee for this position: <b>${fee}</b>, via bank deposit slip or online transfer (except Raast).</div>`;
+
+  const bankHtml = isStaffNurse ? '' : `
+    <div class="bank">
+      <div class="bt">🏦 Bank of Punjab — ${b.name}</div>
+      <div class="bl">A/C No. <b>${b.acc}</b><br>IBAN: <b>${b.iban}</b></div>
+    </div>`;
+
+  const raastWarn = isStaffNurse ? '' : `<div class="warn-note">⚠️ Not accepted via <b>Raast</b> — payer can't be identified.</div>`;
+
+  const exemptNote = isStaffNurse
+    ? `<div class="exempt-note">🩺 Upload your valid <b>PNC registration</b> instead of a payment slip. (Admin nursing roles still pay the fee.)</div>`
+    : '';
+
+  const contact = `<div class="contact-row">
+      <div class="ci">📞 <b>(+92) 42 111 117 554</b> ext. 3405</div>
+      <div class="ci">✉️ <b>hr.customerservices@pkli.org.pk</b></div>
+    </div>`;
+
+  document.getElementById('feeBody').innerHTML =
+    soonNote + feeLine + bankHtml + raastWarn + exemptNote + contact;
+
+  if(isStaffNurse){
+    document.getElementById('proofLabel').innerHTML = 'Upload PNC Registration <span class="req">*</span>';
+    document.getElementById('dropProofTxt').textContent = 'Click to upload PNC registration';
+    document.getElementById('dropProofSub').textContent = 'PDF or image, max 5MB — required instead of a payment slip';
+  }
+}
+
+/* ---------------- FILE UPLOADS ---------------- */
+function onFile(inputId, dropId, txtId, label){
+  const input = document.getElementById(inputId);
+  const drop = document.getElementById(dropId);
+  const txt = document.getElementById(txtId);
+  const key = inputId==='fileResume' ? 'resume' : 'proof';
+  if(input.files && input.files[0]){
+    files[key] = input.files[0];
+    drop.classList.add('filled');
+    txt.textContent = `✓ ${input.files[0].name}`;
+  } else {
+    files[key] = null;
+    drop.classList.remove('filled');
+    txt.textContent = `Click to upload ${label.toLowerCase()}`;
+  }
+  refreshSubmit();
+}
+['dropResume','dropProof'].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener('dragover', e=>{ e.preventDefault(); el.classList.add('over'); });
+  el.addEventListener('dragleave', ()=> el.classList.remove('over'));
+  el.addEventListener('drop', e=>{
+    e.preventDefault(); el.classList.remove('over');
+    const inputId = id==='dropResume' ? 'fileResume' : 'fileProof';
+    const input = document.getElementById(inputId);
+    if(e.dataTransfer.files.length){ input.files = e.dataTransfer.files; onFile(inputId, id, id+'Txt', id==='dropResume'?'Resume':'Proof of payment'); }
+  });
+});
+
+/* ---------------- SUBMIT GATING ---------------- */
+function refreshSubmit(){
+  const btn = document.getElementById('btnSubmit');
+  const reason = document.getElementById('disableReason');
+  const cur = document.getElementById('curSalary').value;
+  const exp = document.getElementById('expSalary').value;
+  const confirmed = document.getElementById('confirmChk').checked;
+
+  const missing = [];
+  if(!cur || !exp) missing.push('enter current and expected salary');
+  if(!files.resume) missing.push('upload your resume');
+  if(!files.proof) missing.push(job.isStaffNurse ? 'upload your PNC registration' : 'upload proof of payment');
+  if(!confirmed) missing.push('confirm the declaration checkbox');
+
+  if(missing.length){
+    btn.disabled = true;
+    reason.textContent = `Please ${missing[0]} to continue${missing.length>1?` (+${missing.length-1} more)`:''}.`;
+    reason.classList.remove('ok');
+  } else {
+    btn.disabled = false;
+    reason.textContent = '✓ All set — you can submit your application.';
+    reason.classList.add('ok');
+  }
+}
+
+function onSubmit(e){
+  e.preventDefault();
+  alert('UI demo only — application submission will be wired up by the development team.');
+}
+
+/* init */
+renderHero();
+renderRequirements();
+renderFee();
+refreshSubmit();
+</script>
+</body>
+</html>
