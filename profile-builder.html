@@ -72,8 +72,6 @@
   .placeholder-card{padding:60px 24px;text-align:center;color:var(--muted)}
   .placeholder-card .material-symbols-outlined{font-size:44px;color:var(--brand);margin-bottom:14px}
 
-  /* STEPPER-CSS-MARKER (Task 2 inserts stepper styles above this line) */
-
   .fld{margin-bottom:16px}
   .fld label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:7px}
   .fld .req{color:var(--red)}
@@ -87,8 +85,6 @@
   .fld textarea:focus{outline:0;border-color:var(--brand)}
   .frow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .field-err{font-size:11px;color:var(--red);margin-top:6px;font-weight:600}
-
-  /* FORM-CSS-MARKER (Task 3 inserts form field styles above this line) */
 
   .drop{border:1.5px dashed #cbd5e1;border-radius:12px;padding:20px 14px;text-align:center;cursor:pointer;transition:.15s;background:#fafbfc}
   .drop:hover{border-color:var(--brand);background:var(--brand-soft)}
@@ -106,9 +102,8 @@
   .lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
   .lightbox-close{position:absolute;top:20px;right:24px;color:#fff;font-size:28px;cursor:pointer}
 
-  /* FILE-CSS-MARKER (Task 3 inserts file upload + lightbox styles above this line) */
-
   @media(max-width:960px){ .nav-links{display:none} }
+  @media(max-width:640px){ .frow2{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -249,7 +244,7 @@ function renderStepBody(){
   document.getElementById('btnBack').style.visibility = state.currentStep===1 ? 'hidden' : 'visible';
   document.getElementById('btnContinue').textContent = state.currentStep===7 ? 'Finish' : 'Continue →';
   const body = document.getElementById('stepBody');
-  if(state.currentStep===1){ body.innerHTML = typeof personalInfoTemplate==='function' ? personalInfoTemplate() : '<div style="padding:40px;text-align:center;color:var(--muted)">Personal Info form coming in Task 3</div>'; }
+  if(state.currentStep===1){ body.innerHTML = personalInfoTemplate(); }
   else { body.innerHTML = placeholderTemplate(STEPS[state.currentStep-1]); }
 }
 
@@ -382,8 +377,6 @@ function personalInfoTemplate(){
     ${textareaFld({label:'Objectives/Summary', ur:'اپنے بارے میں خلاصہ', icon:'summarize', id:'objectives', placeholder:'Briefly summarize your objectives'})}
   `;
 }
-
-/* FORM-JS-MARKER (Task 3 & 4 insert field helpers, personalInfoTemplate, file handling, validatePersonal above this line) */
 </script>
 </body>
 </html>
