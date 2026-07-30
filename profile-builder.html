@@ -48,6 +48,30 @@
 
   .foot-space{height:50px}
 
+  .stepper{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:22px;padding:24px 28px;overflow-x:auto}
+  .stepper-track{display:flex;align-items:flex-start;gap:0;min-width:900px}
+  .step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 8px}
+  .step:not(:last-child)::after{content:'';position:absolute;top:19px;left:calc(50% + 24px);right:calc(-50% + 24px);height:2px;background:var(--line);z-index:0}
+  .step.done:not(:last-child)::after{background:var(--brand)}
+  .step-circle{width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--muted);position:relative;z-index:1;margin-bottom:10px}
+  .step.done .step-circle{background:var(--brand);border-color:var(--brand);color:#fff}
+  .step.current .step-circle{background:#fff;border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+  .step-title{font-size:12.5px;font-weight:800;color:var(--ink)}
+  .step-sub{font-size:10.5px;color:var(--muted);margin-top:2px;max-width:120px}
+  .step-status{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-top:6px;color:var(--muted)}
+  .step.done .step-status{color:var(--brand)}
+  .step.current .step-status{color:var(--brand-dark)}
+  .step.clickable{cursor:pointer}
+  .step.disabled{opacity:.55;cursor:not-allowed}
+
+  .step-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+  .btn-back{height:46px;padding:0 22px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+  .btn-continue{height:46px;padding:0 26px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+  .btn-continue:disabled{background:#cbd5e1;cursor:not-allowed}
+  .step-gate-msg{font-size:12px;color:var(--red);font-weight:600}
+  .placeholder-card{padding:60px 24px;text-align:center;color:var(--muted)}
+  .placeholder-card .material-symbols-outlined{font-size:44px;color:var(--brand);margin-bottom:14px}
+
   /* STEPPER-CSS-MARKER (Task 2 inserts stepper styles above this line) */
 
   /* FORM-CSS-MARKER (Task 3 inserts form field styles above this line) */
@@ -94,14 +118,92 @@
 </div>
 
 <script>
-/* STEPPER-JS-MARKER (Task 2 inserts STEPS, state, renderStepper, goToStep, prevStep, nextStep, renderStepBody, placeholderTemplate above this line) */
+const STEPS = [
+  {id:1, title:'Personal Info', sub:'Basic & contact details'},
+  {id:2, title:'Education', sub:'Academic qualifications'},
+  {id:3, title:'Experience', sub:'Work history'},
+  {id:4, title:'NOC', sub:'No objection certificate'},
+  {id:5, title:'Licenses', sub:'Professional licenses'},
+  {id:6, title:'Training/Certificates', sub:'Trainings & certifications'},
+  {id:7, title:'MO/PG/Registrar/Clinical Fellow', sub:'Role-specific details'},
+];
+
+const state = {
+  currentStep: 1,
+  maxReached: 1,
+  personal: {
+    firstName:'', lastName:'', gender:'', fatherName:'', husbandName:'',
+    dob:'', maritalStatus:'', cnic:'', cnicIssue:'', cnicExpiry:'',
+    religion:'', country:'', city:'', email:'', cell:'', emergency:'',
+    disability:'No', disabilityDetails:'', tempAddress:'', permAddress:'', objectives:'',
+    files:{ profilePic:null, idFront:null, idBack:null }
+  }
+};
+
+function validatePersonal(){ return {ok:true, missing:[]}; }
+
+function renderStepper(){
+  document.getElementById('stepper').innerHTML = `<div class="stepper-track">${STEPS.map(s=>{
+    const done = s.id < state.maxReached;
+    const current = s.id === state.currentStep;
+    const clickable = s.id <= state.maxReached;
+    const status = done ? 'COMPLETED' : (current ? 'CURRENT' : 'UPCOMING');
+    return `<div class="step ${done?'done':''} ${current?'current':''} ${clickable?'clickable':'disabled'}" ${clickable?`onclick="goToStep(${s.id})"`:''}>
+      <div class="step-circle">${done?'✓':String(s.id).padStart(2,'0')}</div>
+      <div class="step-title">${s.title}</div>
+      <div class="step-sub">${s.sub}</div>
+      <div class="step-status">${status}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function goToStep(id){
+  if(id > state.maxReached) return;
+  state.currentStep = id;
+  renderStepper();
+  renderStepBody();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevStep(){
+  if(state.currentStep>1){ state.currentStep--; renderStepper(); renderStepBody(); window.scrollTo({top:0, behavior:'smooth'}); }
+}
+
+function nextStep(){
+  document.getElementById('gateMsg').textContent = '';
+  if(state.currentStep===1){
+    const {ok, missing} = validatePersonal();
+    if(!ok){ document.getElementById('gateMsg').textContent = `Please complete: ${missing[0]}${missing.length>1?` (+${missing.length-1} more)`:''}`; return; }
+  }
+  if(state.currentStep<7){
+    state.currentStep++;
+    state.maxReached = Math.max(state.maxReached, state.currentStep);
+    renderStepper();
+    renderStepBody();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+function placeholderTemplate(step){
+  return `<div class="placeholder-card">
+    <span class="material-symbols-outlined">hourglass_top</span>
+    <div style="font-weight:800;font-size:15px;color:var(--ink)">${step.title}</div>
+    <div style="font-size:13px;margin-top:6px">This step is coming soon.</div>
+  </div>`;
+}
+
+function renderStepBody(){
+  document.getElementById('btnBack').style.visibility = state.currentStep===1 ? 'hidden' : 'visible';
+  document.getElementById('btnContinue').textContent = state.currentStep===7 ? 'Finish' : 'Continue →';
+  const body = document.getElementById('stepBody');
+  if(state.currentStep===1){ body.innerHTML = typeof personalInfoTemplate==='function' ? personalInfoTemplate() : '<div style="padding:40px;text-align:center;color:var(--muted)">Personal Info form coming in Task 3</div>'; }
+  else { body.innerHTML = placeholderTemplate(STEPS[state.currentStep-1]); }
+}
+
+renderStepper();
+renderStepBody();
 
 /* FORM-JS-MARKER (Task 3 & 4 insert field helpers, personalInfoTemplate, file handling, validatePersonal above this line) */
-
-function prevStep(){}
-function nextStep(){}
-
-document.getElementById('stepBody').innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted)">Loading…</div>';
 </script>
 </body>
 </html>
