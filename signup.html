@@ -22,23 +22,34 @@
   .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20;font-size:20px;vertical-align:middle}
 
   .auth-bg{position:fixed;inset:0;z-index:-2;background:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGD_qfxwWP0rQpzmZpr41b-xzM2mXF6oxBRvuslsiE7PoXrGE8MdwN14Hy&s=10') center/cover no-repeat, linear-gradient(135deg,#0f1729,#1e3a8a)}
-  .auth-overlay{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(10,16,32,.88),rgba(37,99,235,.55))}
-  .auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  .auth-overlay{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(0,0,0,.82),rgba(0,0,0,.58))}
 
-  .auth-card{width:100%;max-width:460px;background:rgba(255,255,255,.98);border-radius:18px;box-shadow:0 25px 70px rgba(0,0,0,.4);padding:34px 32px;backdrop-filter:blur(8px)}
-  .auth-logo{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em;margin-bottom:22px}
-  .auth-logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#60a5fa);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
-  .auth-logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:1px}
+  nav{background:rgba(15,23,41,.55);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+  .nav-inner{display:flex;align-items:center;gap:36px;height:66px;max-width:1140px;margin:0 auto;padding:0 24px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff}
+  .nav-links{display:flex;gap:26px;font-size:14px;font-weight:500;color:rgba(255,255,255,.75);margin-left:20px}
+  .nav-links a:hover{color:#fff}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .btn-login{height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .btn-login:hover{border-color:#fff}
+  .btn-signup{height:38px;padding:0 18px;border:0;border-radius:9px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .btn-signup:hover{background:var(--brand-dark)}
+
+  .auth-page{min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center;padding:32px 20px}
+
+  .auth-card{width:100%;max-width:560px;background:rgba(255,255,255,.98);border-radius:18px;box-shadow:0 25px 70px rgba(0,0,0,.4);padding:34px 36px;backdrop-filter:blur(8px)}
+  .auth-logo{display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+  .auth-logo img{height:52px;display:block}
 
   .auth-head{text-align:center;margin-bottom:24px}
   .auth-head h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
   .auth-head p{font-size:12.5px;color:var(--muted);margin-top:5px}
 
-  .fld{margin-bottom:16px}
+  .fld{margin-bottom:16px;min-width:0}
   .fld label{display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:6px}
   .fld .inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;height:46px;padding:0 14px;background:#fff}
   .fld .inp .material-symbols-outlined{font-size:18px;color:var(--muted);margin-right:8px;flex:none}
-  .fld .inp input{border:0;outline:0;flex:1;font-size:13.5px;background:transparent;color:var(--ink)}
+  .fld .inp input{border:0;outline:0;flex:1;min-width:0;font-size:13.5px;background:transparent;color:var(--ink)}
   .fld .inp:focus-within{border-color:var(--brand)}
   .toggle-eye{cursor:pointer;color:var(--muted);flex:none}
   .toggle-eye:hover{color:var(--brand)}
@@ -62,9 +73,20 @@
 <div class="auth-bg"></div>
 <div class="auth-overlay"></div>
 
+<nav><div class="nav-inner">
+  <div class="logo"><span>PKLI&amp;RC Careers Portal</span></div>
+  <div class="nav-links">
+    <a href="index.html">Find Jobs</a>
+    <a href="profile-builder.html">Profile Builder</a>
+    <a href="my-applications.html">My Applications</a>
+    <a href="profile-overview.html">Profile Overview</a>
+  </div>
+  <div class="nav-right"><button class="btn-login" onclick="location.href='login.html'">Log in</button></div>
+</div></nav>
+
 <div class="auth-page">
   <div class="auth-card">
-    <div class="auth-logo"><span class="mark">◆</span><span>PKLI&amp;RC<small>Careers Portal</small></span></div>
+    <div class="auth-logo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm2pruA-bZR8Y3PpgYCj2jW6V4VfzZf3MGv5XIXbX7og&s" alt="PKLI&amp;RC"></div>
     <div class="auth-head">
       <h1>Create your account</h1>
       <p>Sign up to build your profile and apply for jobs.</p>
