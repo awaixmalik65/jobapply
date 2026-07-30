@@ -59,14 +59,11 @@
   .step-title{font-size:12.5px;font-weight:700;color:var(--muted)}
   .step.current .step-title{font-weight:800;color:var(--ink)}
   .step-sub{font-size:10.5px;color:var(--muted);margin-top:2px;max-width:120px}
-  .step.clickable{cursor:pointer}
-  .step.disabled{opacity:.55;cursor:not-allowed}
+  .step{cursor:pointer}
 
   .step-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
   .btn-back{height:46px;padding:0 22px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
   .btn-continue{height:46px;padding:0 26px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-  .btn-continue:disabled{background:#cbd5e1;cursor:not-allowed}
-  .step-gate-msg{font-size:12px;color:var(--red);font-weight:600}
   .placeholder-card{padding:60px 24px;text-align:center;color:var(--muted)}
   .placeholder-card .material-symbols-outlined{font-size:44px;color:var(--brand);margin-bottom:14px}
 
@@ -101,9 +98,25 @@
   .view-link .material-symbols-outlined{font-size:15px}
 
   .upload-row{display:flex;gap:12px;align-items:stretch}
-  .upload-row .drop{flex:1}
-  .upload-preview{width:84px;height:84px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow);border:1px solid var(--line);flex:none}
+  .upload-row .drop{flex:0 1 40%}
+  .upload-preview{flex:1;min-width:0;height:auto;min-height:110px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow);border:1px solid var(--line)}
   .upload-preview-empty{display:grid;place-items:center;background:#f1f5f9;color:var(--muted)}
+
+  .edu-form-head{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:14px}
+  .check-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);cursor:pointer;margin:-6px 0 16px}
+  .check-row input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
+  .edu-table-wrap{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+  .edu-table-head{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:12px}
+  .edu-empty{font-size:12.5px;color:var(--muted);padding:20px;text-align:center;background:#f8fafc;border-radius:10px}
+  .edu-table-scroll{overflow-x:auto}
+  .edu-table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:920px}
+  .edu-table th{text-align:left;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+  .edu-table td{padding:9px 10px;border-bottom:1px solid var(--line);color:#334155;white-space:nowrap}
+  .tbl-view,.tbl-action{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;cursor:pointer;color:var(--brand)}
+  .tbl-view:hover,.tbl-action:hover{background:var(--brand-soft)}
+  .tbl-action.del{color:var(--red)}
+  .tbl-action.del:hover{background:var(--red-soft)}
+  .tbl-view .material-symbols-outlined,.tbl-action .material-symbols-outlined{font-size:16px}
 
   .lightbox{position:fixed;inset:0;background:rgba(15,23,41,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
   .lightbox.open{display:flex}
@@ -140,8 +153,6 @@
     <div class="sbody" style="padding-top:0">
       <div class="step-actions">
         <button class="btn-back" id="btnBack" onclick="prevStep()">← Back</button>
-        <div style="flex:1"></div>
-        <div class="step-gate-msg" id="gateMsg"></div>
         <button class="btn-continue" id="btnContinue" onclick="nextStep()">Continue →</button>
       </div>
     </div>
@@ -167,44 +178,35 @@ const STEPS = [
   {id:8, title:'Pre Interview', sub:'Role-specific details'},
 ];
 
+const DUMMY_DOC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="100%" height="100%" fill="#eef2f7"/><text x="50%" y="50%" font-size="18" text-anchor="middle" fill="#64748b" font-family="sans-serif">Sample Document</text></svg>');
+
 const state = {
   currentStep: 1,
-  maxReached: 1,
   personal: {
-    firstName:'', lastName:'', gender:'', fatherName:'', husbandName:'',
-    dob:'', maritalStatus:'', cnic:'', cnicIssue:'', cnicExpiry:'',
-    religion:'', country:'', city:'', email:'', cell:'', emergency:'',
-    disability:'No', disabilityDetails:'', tempAddress:'', permAddress:'', objectives:'',
-    files:{ profilePic:null, idFront:null, idBack:null }
+    firstName:'Muhammad Awais', lastName:'Ali', gender:'Male / مرد', fatherName:'Ashiq', husbandName:'',
+    dob:'1998-01-01', maritalStatus:'Married / شادی شدہ', cnic:'31202-6555555-5', cnicIssue:'2026-01-06', cnicExpiry:'2026-12-10',
+    religion:'Islam', country:'Pakistan', city:'Lodhran', email:'muhammadawaisali65@gmail.com', cell:'030-4933848', emergency:'030-0000000',
+    disability:'No', disabilityDetails:'', tempAddress:'Lahore', permAddress:'', objectives:'',
+    files:{ profilePic:{name:'profile.jpg', dataUrl:DUMMY_DOC}, idFront:{name:'id-front.jpg', dataUrl:DUMMY_DOC}, idBack:{name:'id-back.jpg', dataUrl:DUMMY_DOC} }
+  },
+  education: {
+    form: { level:'', titleName:'', institute:'', country:'', major:'', fromDate:'', toDate:'', continuing:false, resultDate:'', grading:'' },
+    formFiles: { degreeCopy:null, otherDocs:null },
+    editingIndex: null,
+    list: [
+      { level:'Bachelor', titleName:'BS Computer Science', institute:'University of the Punjab', country:'Pakistan',
+        major:'Computer Science', fromDate:'2016-09-01', toDate:'2020-06-30', continuing:false,
+        resultDate:'2020-08-15', grading:'CGPA',
+        files:{ degreeCopy:{name:'bs-degree.pdf', dataUrl:DUMMY_DOC}, otherDocs:null } }
+    ]
   }
 };
 
-function validatePersonal(){
-  const p = state.personal;
-  const missing = [];
-  if(!p.files.profilePic) missing.push('upload profile picture');
-  if(!p.firstName) missing.push('enter first name');
-  if(!p.lastName) missing.push('enter last name');
-  if(!p.fatherName) missing.push("enter father's name");
-  if(!p.dob) missing.push('enter date of birth');
-  if(!p.cnic) missing.push('enter CNIC');
-  if(!p.cnicIssue) missing.push('enter CNIC issue date');
-  if(!p.cnicExpiry) missing.push('enter CNIC expiry date');
-  if(!p.files.idFront) missing.push('upload ID card front');
-  if(!p.files.idBack) missing.push('upload ID card back');
-  if(!p.country) missing.push('select residing country');
-  if(!p.email) missing.push('enter email');
-  if(!p.cell) missing.push('enter cell phone');
-  if(!p.tempAddress) missing.push('enter temporary address');
-  return { ok: missing.length===0, missing };
-}
-
 function renderStepper(){
   document.getElementById('stepper').innerHTML = `<div class="stepper-track">${STEPS.map(s=>{
-    const done = s.id < state.maxReached;
+    const done = s.id < state.currentStep;
     const current = s.id === state.currentStep;
-    const clickable = s.id <= state.maxReached;
-    return `<div class="step ${done?'done':''} ${current?'current':''} ${clickable?'clickable':'disabled'}" ${clickable?`onclick="goToStep(${s.id})"`:''}>
+    return `<div class="step ${done?'done':''} ${current?'current':''}" onclick="goToStep(${s.id})">
       <div class="step-circle">${done?'✓':String(s.id).padStart(2,'0')}</div>
       <div class="step-title">${s.title}</div>
       <div class="step-sub">${s.sub}</div>
@@ -213,7 +215,6 @@ function renderStepper(){
 }
 
 function goToStep(id){
-  if(id > state.maxReached) return;
   state.currentStep = id;
   renderStepper();
   renderStepBody();
@@ -225,14 +226,8 @@ function prevStep(){
 }
 
 function nextStep(){
-  document.getElementById('gateMsg').textContent = '';
-  if(state.currentStep===1){
-    const {ok, missing} = validatePersonal();
-    if(!ok){ document.getElementById('gateMsg').textContent = `Please complete: ${missing[0]}${missing.length>1?` (+${missing.length-1} more)`:''}`; return; }
-  }
   if(state.currentStep<8){
     state.currentStep++;
-    state.maxReached = Math.max(state.maxReached, state.currentStep);
     renderStepper();
     renderStepBody();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -252,6 +247,7 @@ function renderStepBody(){
   document.getElementById('btnContinue').textContent = state.currentStep===8 ? 'Finish' : 'Continue →';
   const body = document.getElementById('stepBody');
   if(state.currentStep===1){ body.innerHTML = personalInfoTemplate(); }
+  else if(state.currentStep===2){ body.innerHTML = educationTemplate(); }
   else { body.innerHTML = placeholderTemplate(STEPS[state.currentStep-1]); }
 }
 
@@ -259,28 +255,28 @@ renderStepper();
 renderStepBody();
 
 function fld(opts){
-  const {label, ur, icon, id, type='text', required=false, value='', placeholder=''} = opts;
+  const {label, ur, icon, id, type='text', required=false, value='', placeholder='', disabled=false, onInput='updatePersonal'} = opts;
   return `<div class="fld">
     <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
-    <div class="inp"><span class="material-symbols-outlined">${icon}</span><input type="${type}" id="${id}" value="${value}" placeholder="${placeholder}" oninput="updatePersonal('${id}', this.value)"></div>
+    <div class="inp"><span class="material-symbols-outlined">${icon}</span><input type="${type}" id="${id}" value="${value}" placeholder="${placeholder}" ${disabled?'disabled':''} oninput="${onInput}('${id}', this.value)"></div>
   </div>`;
 }
 
 function selectFld(opts){
-  const {label, ur, icon, id, options, required=false} = opts;
+  const {label, ur, icon, id, options, required=false, value='', onInput='updatePersonal'} = opts;
   return `<div class="fld">
     <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
     <div class="inp"><span class="material-symbols-outlined">${icon}</span>
-      <select id="${id}" onchange="updatePersonal('${id}', this.value)">
-        ${options.map(o=>`<option value="${o}" ${state.personal[id]===o?'selected':''}>${o||'Select...'}</option>`).join('')}
+      <select id="${id}" onchange="${onInput}('${id}', this.value)">
+        ${options.map(o=>`<option value="${o}" ${value===o?'selected':''}>${o||'Select...'}</option>`).join('')}
       </select>
     </div>
   </div>`;
 }
 
 function fileFld(opts){
-  const {label, ur, icon, id, required=false, showPreview=false} = opts;
-  const f = state.personal.files[id];
+  const {label, ur, icon, id, required=false, showPreview=false, file=null, onChange='onPersonalFile', onView='viewSaved'} = opts;
+  const f = file;
   const dropHtml = `<div class="drop ${f?'filled':''}" onclick="document.getElementById('file_${id}').click()">
       <div class="di"><span class="material-symbols-outlined">${icon||'description'}</span></div>
       <div class="dtxt">${f? '✓ '+f.name : 'No file chosen'}</div>
@@ -293,28 +289,28 @@ function fileFld(opts){
     <div class="${showPreview?'upload-row':''}">${dropHtml}${previewHtml}</div>
     <div class="drop-meta">Max file size allowed: 300 KB</div>
     <div class="field-err" id="err_${id}"></div>
-    <input type="file" id="file_${id}" accept="image/*" style="display:none" onchange="onPersonalFile(event,'${id}')">
-    ${f?`<div class="view-link" onclick="viewSaved('${id}')"><span class="material-symbols-outlined">visibility</span> View Saved Image</div>`:''}
+    <input type="file" id="file_${id}" accept="image/*" style="display:none" onchange="${onChange}(event,'${id}')">
+    ${f?`<div class="view-link" onclick="${onView}('${id}')"><span class="material-symbols-outlined">visibility</span> View Saved Image</div>`:''}
   </div>`;
 }
 
 function radioFld(opts){
-  const {label, ur, icon, id, options, required=false} = opts;
+  const {label, ur, icon, id, options, required=false, value='', onInput='updatePersonal'} = opts;
   return `<div class="fld">
     <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
     <div class="inp radio-row"><span class="material-symbols-outlined">${icon}</span>
-      ${options.map(o=>`<label class="radio-opt"><input type="radio" name="${id}" value="${o}" ${state.personal[id]===o?'checked':''} onchange="updatePersonal('${id}', this.value)">${o}</label>`).join('')}
+      ${options.map(o=>`<label class="radio-opt"><input type="radio" name="${id}" value="${o}" ${value===o?'checked':''} onchange="${onInput}('${id}', this.value)">${o}</label>`).join('')}
     </div>
   </div>`;
 }
 
 function textareaFld(opts){
-  const {label, ur, icon, id, required=false, placeholder='', disabled=false} = opts;
+  const {label, ur, icon, id, required=false, value='', placeholder='', disabled=false, onInput='updatePersonal'} = opts;
   return `<div class="fld">
     <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
     <div style="display:flex;align-items:flex-start;gap:8px">
       <span class="material-symbols-outlined" style="color:var(--muted);margin-top:12px">${icon}</span>
-      <textarea id="${id}" placeholder="${placeholder}" ${disabled?'disabled':''} oninput="updatePersonal('${id}', this.value)">${state.personal[id]||''}</textarea>
+      <textarea id="${id}" placeholder="${placeholder}" ${disabled?'disabled':''} oninput="${onInput}('${id}', this.value)">${value||''}</textarea>
     </div>
   </div>`;
 }
@@ -352,13 +348,13 @@ function closeLightbox(e){
 function personalInfoTemplate(){
   const p = state.personal;
   return `
-    ${fileFld({label:'Profile Picture', ur:'پروفائل تصویر', icon:'add_a_photo', id:'profilePic', required:true, showPreview:true})}
+    ${fileFld({label:'Profile Picture', ur:'پروفائل تصویر', icon:'add_a_photo', id:'profilePic', required:true, showPreview:true, file:p.files.profilePic})}
     <div class="frow2">
       ${fld({label:"First Name", ur:'پہلا نام', icon:'badge', id:'firstName', required:true, value:p.firstName})}
       ${fld({label:"Last Name", ur:'آخری نام', icon:'person', id:'lastName', required:true, value:p.lastName})}
     </div>
     <div class="frow2">
-      ${selectFld({label:'Gender', ur:'جنس', icon:'wc', id:'gender', options:['','Male / مرد','Female / خاتون','Other / دیگر']})}
+      ${selectFld({label:'Gender', ur:'جنس', icon:'wc', id:'gender', value:p.gender, options:['','Male / مرد','Female / خاتون','Other / دیگر']})}
       ${fld({label:"Father's Name", ur:'والد کا نام', icon:'family_history', id:'fatherName', required:true, value:p.fatherName})}
     </div>
     <div class="frow2">
@@ -366,7 +362,7 @@ function personalInfoTemplate(){
       ${fld({label:'DOB', ur:'تاریخ پیدائیش', icon:'calendar_today', id:'dob', type:'date', required:true, value:p.dob})}
     </div>
     <div class="frow2">
-      ${selectFld({label:'Marital Status', ur:'ازدواجی حیثیت', icon:'loyalty', id:'maritalStatus', options:['','Single / غیر شادی شدہ','Married / شادی شدہ','Divorced / طلاق یافتہ','Widowed / بیوہ']})}
+      ${selectFld({label:'Marital Status', ur:'ازدواجی حیثیت', icon:'loyalty', id:'maritalStatus', value:p.maritalStatus, options:['','Single / غیر شادی شدہ','Married / شادی شدہ','Divorced / طلاق یافتہ','Widowed / بیوہ']})}
       ${fld({label:'CNIC', ur:'شناختی کارڈ', icon:'id_card', id:'cnic', required:true, value:p.cnic, placeholder:'xxxxx-xxxxxxx-x'})}
     </div>
     <div class="frow2">
@@ -374,12 +370,12 @@ function personalInfoTemplate(){
       ${fld({label:'CNIC Expiry', ur:'تاریخ منسوخ', icon:'event_busy', id:'cnicExpiry', type:'date', required:true, value:p.cnicExpiry})}
     </div>
     <div class="frow2">
-      ${fileFld({label:'ID Card (Front)', ur:'شناختی کارڈ (سامنے)', icon:'badge', id:'idFront', required:true})}
-      ${fileFld({label:'ID Card (Back)', ur:'شناختی کارڈ (پیچھے)', icon:'badge', id:'idBack', required:true})}
+      ${fileFld({label:'ID Card (Front)', ur:'شناختی کارڈ (سامنے)', icon:'badge', id:'idFront', required:true, file:p.files.idFront})}
+      ${fileFld({label:'ID Card (Back)', ur:'شناختی کارڈ (پیچھے)', icon:'badge', id:'idBack', required:true, file:p.files.idBack})}
     </div>
     <div class="frow2">
-      ${selectFld({label:'Religion', ur:'مزہب', icon:'auto_stories', id:'religion', options:['','Islam','Christianity','Hinduism','Other']})}
-      ${selectFld({label:'Residing Country', ur:'موجودا رہائش ملک', icon:'public', id:'country', required:true, options:['','Pakistan','Other']})}
+      ${selectFld({label:'Religion', ur:'مزہب', icon:'auto_stories', id:'religion', value:p.religion, options:['','Islam','Christianity','Hinduism','Other']})}
+      ${selectFld({label:'Residing Country', ur:'موجودا رہائش ملک', icon:'public', id:'country', required:true, value:p.country, options:['','Pakistan','Other']})}
     </div>
     <div class="frow2">
       ${fld({label:'City', ur:'شہر', icon:'location_city', id:'city', value:p.city})}
@@ -390,13 +386,160 @@ function personalInfoTemplate(){
       ${fld({label:'Emergency Number', ur:'ہنگامی نمبر', icon:'emergency', id:'emergency', type:'tel', value:p.emergency})}
     </div>
     <div class="frow2">
-      ${radioFld({label:'Disability', ur:'معذوری', icon:'accessible', id:'disability', options:['No','Yes']})}
+      ${radioFld({label:'Disability', ur:'معذوری', icon:'accessible', id:'disability', value:p.disability, options:['No','Yes']})}
+      ${textareaFld({label:'Disability Details', ur:'معذوری کی تفصیل', icon:'medical_information', id:'disabilityDetails', value:p.disabilityDetails, placeholder:'Describe your disability', disabled:p.disability!=='Yes'})}
     </div>
-    ${textareaFld({label:'Disability Details', ur:'معذوری کی تفصیل', icon:'medical_information', id:'disabilityDetails', placeholder:'Describe your disability', disabled:p.disability!=='Yes'})}
-    ${textareaFld({label:'Temporary Address', ur:'عارضی پتہ', icon:'home_pin', id:'tempAddress', required:true, placeholder:'Enter temporary address'})}
-    ${textareaFld({label:'Permanent Address', ur:'مستقل پتہ', icon:'house', id:'permAddress', placeholder:'Enter permanent address'})}
-    ${textareaFld({label:'Objectives/Summary', ur:'اپنے بارے میں خلاصہ', icon:'summarize', id:'objectives', placeholder:'Briefly summarize your objectives'})}
+    ${textareaFld({label:'Temporary Address', ur:'عارضی پتہ', icon:'home_pin', id:'tempAddress', required:true, value:p.tempAddress, placeholder:'Enter temporary address'})}
+    ${textareaFld({label:'Permanent Address', ur:'مستقل پتہ', icon:'house', id:'permAddress', value:p.permAddress, placeholder:'Enter permanent address'})}
+    ${textareaFld({label:'Objectives/Summary', ur:'اپنے بارے میں خلاصہ', icon:'summarize', id:'objectives', value:p.objectives, placeholder:'Briefly summarize your objectives'})}
   `;
+}
+
+function educationTemplate(){
+  const ed = state.education;
+  const f = ed.form;
+  return `
+    <div class="edu-form-head">${ed.editingIndex!==null ? 'Edit Education Entry' : 'Add Education Entry'}</div>
+    <div class="frow2">
+      ${selectFld({label:'Education', ur:'تعلیم', icon:'school', id:'level', required:true, value:f.level, onInput:'updateEducationForm', options:['','Matric','Intermediate','Bachelor','Master','MPhil','PhD','Other']})}
+      ${fld({label:'Name/Title', ur:'نام', icon:'title', id:'titleName', required:true, value:f.titleName, placeholder:'Select Title', onInput:'updateEducationForm'})}
+    </div>
+    <div class="frow2">
+      ${fld({label:'Institute', ur:'ادارہ', icon:'account_balance', id:'institute', required:true, value:f.institute, placeholder:'University/School Name', onInput:'updateEducationForm'})}
+      ${selectFld({label:'Country', ur:'ملک', icon:'public', id:'country', required:true, value:f.country, onInput:'updateEducationForm', options:['','Pakistan','Other']})}
+    </div>
+    ${fld({label:'Major Subjects', ur:'مضمون', icon:'book', id:'major', required:true, value:f.major, placeholder:'Enter Major Subjects', onInput:'updateEducationForm'})}
+    <div class="frow2">
+      ${fld({label:'From', ur:'تاریخ ابتدا', icon:'calendar_today', id:'fromDate', type:'date', required:true, value:f.fromDate, onInput:'updateEducationForm'})}
+      ${fld({label:'To', ur:'تاریخ اختتام', icon:'event_available', id:'toDate', type:'date', value:f.toDate, disabled:f.continuing, onInput:'updateEducationForm'})}
+    </div>
+    <label class="check-row"><input type="checkbox" ${f.continuing?'checked':''} onchange="updateEducationForm('continuing', this.checked)"> Continue Degree / جاری ڈگری</label>
+    <div class="frow2">
+      ${fld({label:'Result Issuing Date', ur:'تاریخ اجراع', icon:'calendar_month', id:'resultDate', type:'date', required:true, value:f.resultDate, onInput:'updateEducationForm'})}
+      ${selectFld({label:'Grading Type', ur:'گریڈنگ', icon:'analytics', id:'grading', required:true, value:f.grading, onInput:'updateEducationForm', options:['','CGPA','Percentage','Division','Grade']})}
+    </div>
+    <div class="frow2">
+      ${fileFld({label:'Degree Copy', ur:'ڈگری', icon:'description', id:'degreeCopy', required:true, file:ed.formFiles.degreeCopy, onChange:'onEducationFile', onView:'viewEducationFile'})}
+      ${fileFld({label:'Other documents', ur:'مزید ڈاکومنٹ', icon:'attach_file', id:'otherDocs', file:ed.formFiles.otherDocs, onChange:'onEducationFile', onView:'viewEducationFile'})}
+    </div>
+    <div class="field-err" id="eduFormErr" style="margin-bottom:12px"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-continue" type="button" onclick="saveEducation()">${ed.editingIndex!==null?'Update Entry':'Save Entry'}</button>
+      ${ed.editingIndex!==null ? `<button class="btn-back" type="button" onclick="cancelEditEducation()">Cancel</button>` : ''}
+    </div>
+
+    <div class="edu-table-wrap">
+      <div class="edu-table-head">Saved Education Details</div>
+      ${ed.list.length===0 ? `<div class="edu-empty">No education details added yet.</div>` : `
+      <div class="edu-table-scroll">
+      <table class="edu-table">
+        <thead><tr>
+          <th>Education</th><th>Name/Title</th><th>Institute</th><th>Country</th><th>Major</th><th>Duration</th><th>Result Date</th><th>Grading</th><th>Degree Copy</th><th>Other Docs</th><th>Actions</th>
+        </tr></thead>
+        <tbody>
+          ${ed.list.map((e,i)=>`<tr>
+            <td>${e.level}</td>
+            <td>${e.titleName}</td>
+            <td>${e.institute}</td>
+            <td>${e.country}</td>
+            <td>${e.major}</td>
+            <td>${e.fromDate||''} — ${e.continuing?'Present':(e.toDate||'')}</td>
+            <td>${e.resultDate}</td>
+            <td>${e.grading}</td>
+            <td>${e.files.degreeCopy?`<span class="tbl-view" onclick="viewEducationEntryFile(${i},'degreeCopy')"><span class="material-symbols-outlined">visibility</span></span>`:'—'}</td>
+            <td>${e.files.otherDocs?`<span class="tbl-view" onclick="viewEducationEntryFile(${i},'otherDocs')"><span class="material-symbols-outlined">visibility</span></span>`:'—'}</td>
+            <td>
+              <span class="tbl-action" onclick="editEducation(${i})"><span class="material-symbols-outlined">edit</span></span>
+              <span class="tbl-action del" onclick="deleteEducation(${i})"><span class="material-symbols-outlined">delete</span></span>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      </div>`}
+    </div>
+  `;
+}
+
+function updateEducationForm(id, value){
+  state.education.form[id] = value;
+  if(id==='continuing'){ if(value) state.education.form.toDate=''; renderStepBody(); }
+}
+
+function onEducationFile(e, id){
+  const file = e.target.files[0];
+  const errEl = document.getElementById('err_'+id);
+  errEl.textContent = '';
+  if(!file) return;
+  if(file.size > 300*1024){ errEl.textContent = 'File exceeds 300 KB limit.'; e.target.value=''; return; }
+  if(!file.type.startsWith('image/')){ errEl.textContent = 'Please upload an image file.'; e.target.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{ state.education.formFiles[id] = {name:file.name, dataUrl:reader.result}; renderStepBody(); };
+  reader.readAsDataURL(file);
+}
+
+function viewEducationFile(id){
+  const f = state.education.formFiles[id];
+  if(!f) return;
+  document.getElementById('lightboxImg').src = f.dataUrl;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function viewEducationEntryFile(i, key){
+  const f = state.education.list[i].files[key];
+  if(!f) return;
+  document.getElementById('lightboxImg').src = f.dataUrl;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function emptyEducationForm(){
+  return { level:'', titleName:'', institute:'', country:'', major:'', fromDate:'', toDate:'', continuing:false, resultDate:'', grading:'' };
+}
+
+function saveEducation(){
+  const f = state.education.form;
+  const missing = [];
+  if(!f.level) missing.push('select education level');
+  if(!f.titleName) missing.push('enter name/title');
+  if(!f.institute) missing.push('enter institute');
+  if(!f.country) missing.push('select country');
+  if(!f.major) missing.push('enter major subjects');
+  if(!f.fromDate) missing.push('enter from date');
+  if(!f.resultDate) missing.push('enter result issuing date');
+  if(!f.grading) missing.push('select grading type');
+  if(!state.education.formFiles.degreeCopy) missing.push('upload degree copy');
+  const errEl = document.getElementById('eduFormErr');
+  if(missing.length){ errEl.textContent = `Please ${missing[0]}${missing.length>1?` (+${missing.length-1} more)`:''}.`; return; }
+
+  const entry = { ...f, files:{...state.education.formFiles} };
+  if(state.education.editingIndex!==null){ state.education.list[state.education.editingIndex] = entry; state.education.editingIndex=null; }
+  else { state.education.list.push(entry); }
+  state.education.form = emptyEducationForm();
+  state.education.formFiles = { degreeCopy:null, otherDocs:null };
+  renderStepBody();
+}
+
+function editEducation(i){
+  const entry = state.education.list[i];
+  const {files, ...fields} = entry;
+  state.education.form = {...fields};
+  state.education.formFiles = {...files};
+  state.education.editingIndex = i;
+  renderStepBody();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function deleteEducation(i){
+  if(!confirm('Delete this education entry?')) return;
+  state.education.list.splice(i,1);
+  if(state.education.editingIndex===i) state.education.editingIndex=null;
+  renderStepBody();
+}
+
+function cancelEditEducation(){
+  state.education.editingIndex = null;
+  state.education.form = emptyEducationForm();
+  state.education.formFiles = { degreeCopy:null, otherDocs:null };
+  renderStepBody();
 }
 </script>
 </body>
