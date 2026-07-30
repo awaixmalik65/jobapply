@@ -175,7 +175,25 @@ const state = {
   }
 };
 
-function validatePersonal(){ return {ok:true, missing:[]}; }
+function validatePersonal(){
+  const p = state.personal;
+  const missing = [];
+  if(!p.files.profilePic) missing.push('upload profile picture');
+  if(!p.firstName) missing.push('enter first name');
+  if(!p.lastName) missing.push('enter last name');
+  if(!p.fatherName) missing.push("enter father's name");
+  if(!p.dob) missing.push('enter date of birth');
+  if(!p.cnic) missing.push('enter CNIC');
+  if(!p.cnicIssue) missing.push('enter CNIC issue date');
+  if(!p.cnicExpiry) missing.push('enter CNIC expiry date');
+  if(!p.files.idFront) missing.push('upload ID card front');
+  if(!p.files.idBack) missing.push('upload ID card back');
+  if(!p.country) missing.push('select residing country');
+  if(!p.email) missing.push('enter email');
+  if(!p.cell) missing.push('enter cell phone');
+  if(!p.tempAddress) missing.push('enter temporary address');
+  return { ok: missing.length===0, missing };
+}
 
 function renderStepper(){
   document.getElementById('stepper').innerHTML = `<div class="stepper-track">${STEPS.map(s=>{
@@ -343,6 +361,25 @@ function personalInfoTemplate(){
       ${fileFld({label:'ID Card (Front)', ur:'شناختی کارڈ (سامنے)', icon:'badge', id:'idFront', required:true})}
       ${fileFld({label:'ID Card (Back)', ur:'شناختی کارڈ (پیچھے)', icon:'badge', id:'idBack', required:true})}
     </div>
+    <div class="frow2">
+      ${selectFld({label:'Religion', ur:'مزہب', icon:'auto_stories', id:'religion', options:['','Islam','Christianity','Hinduism','Other']})}
+      ${selectFld({label:'Residing Country', ur:'موجودا رہائش ملک', icon:'public', id:'country', required:true, options:['','Pakistan','Other']})}
+    </div>
+    <div class="frow2">
+      ${fld({label:'City', ur:'شہر', icon:'location_city', id:'city', value:p.city})}
+      ${fld({label:'Email', ur:'ای میل', icon:'mail', id:'email', type:'email', required:true, value:p.email})}
+    </div>
+    <div class="frow2">
+      ${fld({label:'Cell Phone', ur:'موبائل نمبر', icon:'call', id:'cell', type:'tel', required:true, value:p.cell})}
+      ${fld({label:'Emergency Number', ur:'ہنگامی نمبر', icon:'emergency', id:'emergency', type:'tel', value:p.emergency})}
+    </div>
+    <div class="frow2">
+      ${selectFld({label:'Disability', ur:'معذوری', icon:'accessible', id:'disability', options:['No','Yes']})}
+      ${p.disability==='Yes' ? textareaFld({label:'Disability Details', ur:'معذوری کی تفصیل', icon:'medical_information', id:'disabilityDetails', placeholder:'Describe your disability'}) : '<div></div>'}
+    </div>
+    ${textareaFld({label:'Temporary Address', ur:'عارضی پتہ', icon:'home_pin', id:'tempAddress', required:true, placeholder:'Enter temporary address'})}
+    ${textareaFld({label:'Permanent Address', ur:'مستقل پتہ', icon:'house', id:'permAddress', placeholder:'Enter permanent address'})}
+    ${textareaFld({label:'Objectives/Summary', ur:'اپنے بارے میں خلاصہ', icon:'summarize', id:'objectives', placeholder:'Briefly summarize your objectives'})}
   `;
 }
 
