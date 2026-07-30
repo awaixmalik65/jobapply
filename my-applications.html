@@ -95,6 +95,8 @@
   .snap-table th{text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding:6px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
   .snap-table td{padding:8px;border-bottom:1px solid var(--line);color:#334155;white-space:nowrap}
   .snap-placeholder{font-size:11.5px;color:var(--muted);background:#f8fafc;border-radius:10px;padding:14px 16px;line-height:1.6}
+  .snap-entry{padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--line)}
+  .snap-entry:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
 
   .job-hero{border-radius:12px;overflow:hidden;background:linear-gradient(115deg,#1e40af,var(--brand) 60%,#3b82f6);color:#fff;padding:20px 22px;margin-bottom:18px}
   .job-hero h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
@@ -194,7 +196,30 @@ const applications = [
           major:'Computer Science', fromDate:'2016-09-01', toDate:'2020-06-30', continuing:false,
           resultDate:'2020-08-15', grading:'CGPA', totalCgpa:'4.0', obtainedGpa:'3.7',
           files:{ degreeCopy:{name:'bs-degree.pdf', dataUrl:DUMMY_DOC}, otherDocs:null } }
-      ]
+      ],
+      experience:[
+        { title:'Senior Consultant', company:'ABC & Co. Chartered Accountants', expType:'Full-time', fromDate:'2020-01-01', toDate:'', present:true,
+          description:'Led internal audit engagements for banking and manufacturing clients; managed a team of 4 associates.',
+          letterFile:{name:'exp-letter-abc.pdf', dataUrl:DUMMY_DOC} },
+        { title:'Financial Analyst', company:'XYZ Bank Ltd.', expType:'Full-time', fromDate:'2018-06-01', toDate:'2019-12-31', present:false,
+          description:'Prepared monthly financial statements and variance analysis reports.',
+          letterFile:{name:'exp-letter-xyz.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      training:[
+        { title:'Advanced Internal Audit Certification', institute:'Institute of Internal Auditors', startDate:'2022-03-01', endDate:'2022-03-15', validity:'2027-03-15',
+          notes:'Completed 40-hour advanced audit methodology workshop.', certFile:{name:'iia-cert.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      licenses:[
+        { title:'ACCA Membership', licenseNumber:'ACCA-778812', institute:'Association of Chartered Certified Accountants', startDate:'2019-01-01', endDate:'2029-01-01',
+          notes:'Active member in good standing.', certFile:{name:'acca-membership.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      noc:{ issuingOrg:'ABC & Co. Chartered Accountants', issuingAuthority:'HR Director', nocNumber:'NOC-2026-0451', issueDate:'2026-06-15', expiryDate:'2026-12-15',
+        employeeType:'Permanent', nocFile:{name:'noc-abc.pdf', dataUrl:DUMMY_DOC} },
+      references:[
+        { name:'Ahmed Raza', designation:'Audit Partner', company:'ABC & Co. Chartered Accountants', contact:'+92 300 1234567', email:'ahmed.raza@abc.com', relation:'Direct Supervisor' },
+        { name:'Sana Malik', designation:'Finance Manager', company:'XYZ Bank Ltd.', contact:'+92 321 7654321', email:'sana.malik@xyzbank.com', relation:'Former Manager' }
+      ],
+      preInterview:{ category:'Not Applicable', note:'MO Details apply to medical roles only — no pre-interview data required for this application.' }
     }
   },
   {
@@ -212,7 +237,42 @@ const applications = [
           major:'Medicine', fromDate:'2014-09-01', toDate:'2019-12-31', continuing:false,
           resultDate:'2020-02-10', grading:'Marks', totalMarks:'1200', obtainedMarks:'980',
           files:{ degreeCopy:{name:'mbbs-degree.pdf', dataUrl:DUMMY_DOC}, otherDocs:{name:'pmc-registration.pdf', dataUrl:DUMMY_DOC} } }
-      ]
+      ],
+      experience:[
+        { title:'Medical Officer', company:'Services Hospital Lahore', expType:'Full-time', fromDate:'2020-02-01', toDate:'2023-12-31', present:false,
+          description:'Provided emergency and outpatient care; rotated across medicine, surgery, and gynae wards.',
+          letterFile:{name:'exp-letter-shl.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      training:[
+        { title:'ACLS Certification', institute:'American Heart Association', startDate:'2023-05-01', endDate:'2023-05-03', validity:'2025-05-03',
+          notes:'Advanced Cardiac Life Support certification renewal.', certFile:{name:'acls-cert.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      licenses:[
+        { title:'PMC Registration', licenseNumber:'PMC-112233', institute:'Pakistan Medical Commission', startDate:'2020-01-15', endDate:'2030-01-15',
+          notes:'Provisional registration converted to permanent in 2021.', certFile:{name:'pmc-license.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      noc:{ issuingOrg:'Services Hospital Lahore', issuingAuthority:'Medical Superintendent', nocNumber:'NOC-2026-0782', issueDate:'2026-05-20', expiryDate:'2026-11-20',
+        employeeType:'Contract', nocFile:{name:'noc-shl.pdf', dataUrl:DUMMY_DOC} },
+      references:[
+        { name:'Dr. Imran Sheikh', designation:'Head of Department, Medicine', company:'Services Hospital Lahore', contact:'+92 333 4455667', email:'imran.sheikh@shl.gov.pk', relation:'Direct Supervisor' }
+      ],
+      preInterview:{
+        category:'MO Details',
+        foreignGraduate:'No',
+        academic:[
+          { year:'1st Year', obtained:'1100', total:'2500', attempts:'1st Attempt', doc:{name:'prof1-result.pdf', dataUrl:DUMMY_DOC} },
+          { year:'2nd Year', obtained:'2050', total:'2500', attempts:'1st Attempt', doc:{name:'prof2-result.pdf', dataUrl:DUMMY_DOC} },
+          { year:'3rd Year', obtained:'2500', total:'3500', attempts:'2nd Attempt', doc:{name:'prof3-result.pdf', dataUrl:DUMMY_DOC} },
+          { year:'4th Year', obtained:'1100', total:'1500', attempts:'2nd Attempt', doc:{name:'prof4-result.pdf', dataUrl:DUMMY_DOC} },
+          { year:'5th Year (Final)', obtained:'1500', total:'1800', attempts:'2nd Attempt', doc:{name:'prof5-result.pdf', dataUrl:DUMMY_DOC} }
+        ],
+        part1Exam:{ taken:'Yes', dates:'2026-07-16', attachment:{name:'part1-fcps-result.pdf', dataUrl:DUMMY_DOC} },
+        positions:[
+          { achieved:'Yes', year:'2nd Year', position:'1st', proof:{name:'position-proof.pdf', dataUrl:DUMMY_DOC} }
+        ],
+        pkliExperience:'No',
+        research:{ published:'Yes', author:'Research', title:'AI Integrated ERP Systems', link:'https://pklijhs.org.pk', authorPosition:'1st' }
+      }
     }
   },
   {
@@ -230,7 +290,26 @@ const applications = [
           major:'Nursing', fromDate:'2017-09-01', toDate:'2021-06-30', continuing:false,
           resultDate:'2021-08-20', grading:'CGPA', totalCgpa:'4.0', obtainedGpa:'3.4',
           files:{ degreeCopy:{name:'bsn-degree.pdf', dataUrl:DUMMY_DOC}, otherDocs:null } }
-      ]
+      ],
+      experience:[
+        { title:'Staff Nurse', company:'Jinnah Hospital Lahore', expType:'Full-time', fromDate:'2021-08-01', toDate:'2026-04-30', present:false,
+          description:'Provided bedside nursing care in the surgical ward; supervised junior nursing staff.',
+          letterFile:{name:'exp-letter-jhl.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      training:[
+        { title:'Basic Life Support (BLS)', institute:'Pakistan Nursing Council', startDate:'2024-01-10', endDate:'2024-01-12', validity:'2026-01-12',
+          notes:'Renewed certification.', certFile:{name:'bls-cert.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      licenses:[
+        { title:'PNC Registration', licenseNumber:'PNC-554433', institute:'Pakistan Nursing Council', startDate:'2021-06-01', endDate:'2031-06-01',
+          notes:'Registered general nurse.', certFile:{name:'pnc-license.pdf', dataUrl:DUMMY_DOC} }
+      ],
+      noc:{ issuingOrg:'Jinnah Hospital Lahore', issuingAuthority:'Nursing Superintendent', nocNumber:'NOC-2026-0219', issueDate:'2026-04-01', expiryDate:'2026-10-01',
+        employeeType:'Permanent', nocFile:{name:'noc-jhl.pdf', dataUrl:DUMMY_DOC} },
+      references:[
+        { name:'Nasreen Akhtar', designation:'Nursing Superintendent', company:'Jinnah Hospital Lahore', contact:'+92 312 9988776', email:'nasreen.akhtar@jhl.gov.pk', relation:'Direct Supervisor' }
+      ],
+      preInterview:{ category:'Not Applicable', note:'MO Details apply to medical roles only — no pre-interview data required for this application.' }
     }
   }
 ];
@@ -334,35 +413,135 @@ function openSnapshot(appId){
 
     <div class="snap-sec">
       <div class="snap-sec-head"><span class="material-symbols-outlined">work_history</span>Experience</div>
-      <div class="snap-placeholder">Senior Auditor — ABC &amp; Co. Chartered Accountants (2020 – Present)<br>Financial Analyst — XYZ Bank Ltd. (2018 – 2020)</div>
+      ${snapEntries(app.snapshot.experience, x => `
+        <div class="snap-grid">
+          ${snapItem('Title', x.title)}
+          ${snapItem('Company', x.company)}
+          ${snapItem('Experience Type', x.expType)}
+          ${snapItem('From', x.fromDate)}
+          ${snapItem('To', x.present ? 'Present' : x.toDate)}
+        </div>
+        <div class="snap-item" style="margin-top:12px"><label>Description</label><div class="val" style="font-weight:500">${x.description || '—'}</div></div>
+        <div class="snap-docs">${snapDoc('Experience Letter', x.letterFile)}</div>
+      `)}
     </div>
 
     <div class="snap-sec">
       <div class="snap-sec-head"><span class="material-symbols-outlined">description</span>NOC</div>
-      <div class="snap-placeholder">No Objection Certificate from current employer. ${snapDoc('NOC Document', {dataUrl:DUMMY_DOC})}</div>
+      <div class="snap-grid">
+        ${snapItem('Issuing Organization', app.snapshot.noc.issuingOrg)}
+        ${snapItem('Issuing Authority', app.snapshot.noc.issuingAuthority)}
+        ${snapItem('NOC Number', app.snapshot.noc.nocNumber)}
+        ${snapItem('Issue Date', app.snapshot.noc.issueDate)}
+        ${snapItem('Expiry Date', app.snapshot.noc.expiryDate)}
+        ${snapItem('Employee Type', app.snapshot.noc.employeeType)}
+      </div>
+      <div class="snap-docs">${snapDoc('NOC Upload', app.snapshot.noc.nocFile)}</div>
     </div>
 
     <div class="snap-sec">
-      <div class="snap-sec-head"><span class="material-symbols-outlined">workspace_premium</span>Licenses</div>
-      <div class="snap-placeholder">ACCA Membership — Active ${snapDoc('License Copy', {dataUrl:DUMMY_DOC})}</div>
+      <div class="snap-sec-head"><span class="material-symbols-outlined">workspace_premium</span>Professional Licenses</div>
+      ${snapEntries(app.snapshot.licenses, x => `
+        <div class="snap-grid">
+          ${snapItem('Title', x.title)}
+          ${snapItem('License Number', x.licenseNumber)}
+          ${snapItem('Institute', x.institute)}
+          ${snapItem('Start Date', x.startDate)}
+          ${snapItem('End Date', x.endDate)}
+        </div>
+        <div class="snap-item" style="margin-top:12px"><label>Notes</label><div class="val" style="font-weight:500">${x.notes || '—'}</div></div>
+        <div class="snap-docs">${snapDoc('Certificate', x.certFile)}</div>
+      `)}
     </div>
 
     <div class="snap-sec">
-      <div class="snap-sec-head"><span class="material-symbols-outlined">military_tech</span>Training/Certificates</div>
-      <div class="snap-placeholder">Advanced Internal Audit Certification — 2022 ${snapDoc('Certificate', {dataUrl:DUMMY_DOC})}</div>
+      <div class="snap-sec-head"><span class="material-symbols-outlined">military_tech</span>Post Qualification Training &amp; Certifications</div>
+      ${snapEntries(app.snapshot.training, x => `
+        <div class="snap-grid">
+          ${snapItem('Title', x.title)}
+          ${snapItem('Institute', x.institute)}
+          ${snapItem('Start Date', x.startDate)}
+          ${snapItem('End Date', x.endDate)}
+          ${snapItem('Validity', x.validity)}
+        </div>
+        <div class="snap-item" style="margin-top:12px"><label>Notes</label><div class="val" style="font-weight:500">${x.notes || '—'}</div></div>
+        <div class="snap-docs">${snapDoc('Certificate', x.certFile)}</div>
+      `)}
     </div>
 
     <div class="snap-sec">
-      <div class="snap-sec-head"><span class="material-symbols-outlined">groups</span>References</div>
-      <div class="snap-placeholder">Dr. Ahmed Khan — Head of Department, +92 300 1234567<br>Ms. Sana Malik — Former Supervisor, +92 321 7654321</div>
+      <div class="snap-sec-head"><span class="material-symbols-outlined">groups</span>Professional References</div>
+      ${snapEntries(app.snapshot.references, x => `
+        <div class="snap-grid">
+          ${snapItem('Name', x.name)}
+          ${snapItem('Designation', x.designation)}
+          ${snapItem('Company', x.company)}
+          ${snapItem('Contact Number', x.contact)}
+          ${snapItem('Email', x.email)}
+          ${snapItem('Relation', x.relation)}
+        </div>
+      `)}
     </div>
 
     <div class="snap-sec">
       <div class="snap-sec-head"><span class="material-symbols-outlined">event_available</span>Pre Interview</div>
-      <div class="snap-placeholder">No pre-interview details recorded for this application yet.</div>
+      ${preInterviewTemplate(app.snapshot.preInterview)}
     </div>
   `;
   openModal('snapshotModal');
+}
+
+function snapEntries(list, renderFn){
+  if(!list || list.length===0) return `<div class="snap-placeholder">No details added yet.</div>`;
+  return list.map(x => `<div class="snap-entry">${renderFn(x)}</div>`).join('');
+}
+
+function preInterviewTemplate(pi){
+  if(!pi || pi.category==='Not Applicable'){
+    return `<div class="snap-placeholder">${pi ? pi.note : 'No pre-interview details recorded for this application yet.'}</div>`;
+  }
+  const pos = pi.positions && pi.positions[0];
+  return `
+    <div class="snap-item" style="margin-bottom:14px"><label>Details Category</label><div class="val">${pi.category}</div></div>
+    <div class="snap-grid">
+      ${snapItem('Foreign Graduate?', pi.foreignGraduate)}
+      ${snapItem('PKLI Experience?', pi.pkliExperience)}
+    </div>
+
+    <div class="snap-item" style="margin:16px 0 8px"><label>Academic Performance (MBBS)</label></div>
+    <div style="overflow-x:auto">
+    <table class="snap-table">
+      <thead><tr><th>Prof Year</th><th>Marks Obtained</th><th>Total Marks</th><th>Attempts</th><th>Document</th></tr></thead>
+      <tbody>
+        ${pi.academic.map(a=>`<tr>
+          <td>${a.year}</td><td>${a.obtained}</td><td>${a.total}</td><td>${a.attempts}</td>
+          <td>${snapDoc('View Doc', a.doc)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>
+
+    <div class="snap-grid" style="margin-top:16px">
+      ${snapItem('Part 1 FCPS / MD / MS Exam', pi.part1Exam.taken)}
+      ${snapItem('Exam Date(s)', pi.part1Exam.dates)}
+    </div>
+    <div class="snap-docs">${snapDoc('Exam Attachment', pi.part1Exam.attachment)}</div>
+
+    <div class="snap-grid" style="margin-top:16px">
+      ${snapItem('Position Achieved?', pos ? pos.achieved : 'No')}
+      ${pos ? snapItem('Position Year', pos.year) : ''}
+      ${pos ? snapItem('Position', pos.position) : ''}
+    </div>
+    ${pos ? `<div class="snap-docs">${snapDoc('Position Proof', pos.proof)}</div>` : ''}
+
+    <div class="snap-item" style="margin:16px 0 8px"><label>Research Paper Published?</label><div class="val">${pi.research.published}</div></div>
+    ${pi.research.published==='Yes' ? `<div class="snap-grid">
+      ${snapItem('Research Author', pi.research.author)}
+      ${snapItem('Research Title', pi.research.title)}
+      ${snapItem('Research Link', `<a href="${pi.research.link}" target="_blank" rel="noopener" style="color:var(--brand)">${pi.research.link}</a>`)}
+      ${snapItem('Author Position', pi.research.authorPosition)}
+    </div>` : ''}
+  `;
 }
 
 function viewSnapDoc(dataUrl){
