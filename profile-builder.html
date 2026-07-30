@@ -107,10 +107,12 @@
 
   .frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 
-  .edu-form-head{font-size:12px;font-weight:700;color:#475569;margin-bottom:14px}
+  .shead{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  .shead .icbox{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .shead h2{font-size:14.5px;font-weight:800;color:var(--ink)}
+  .shead p{font-size:11px;color:var(--muted);margin-top:2px}
   .check-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#475569;cursor:pointer;margin:-6px 0 16px}
   .check-row input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
-  .edu-table-head{font-size:12px;font-weight:700;color:#475569;margin-bottom:12px}
   .edu-empty{font-size:11.5px;color:var(--muted);padding:20px;text-align:center;background:#f8fafc;border-radius:10px}
   .edu-table-scroll{overflow-x:auto}
   .edu-table{width:100%;border-collapse:collapse;font-size:10.5px;min-width:920px}
@@ -406,41 +408,51 @@ function educationTemplate(){
   const ed = state.education;
   const f = ed.form;
   return `
-    <div class="edu-form-head">${ed.editingIndex!==null ? 'Edit Education Entry' : 'Add Education Entry'}</div>
-    <div class="frow3">
-      ${selectFld({label:'Education', ur:'تعلیم', icon:'school', id:'level', required:true, value:f.level, onInput:'updateEducationForm', options:['','Matric','Intermediate','Bachelor','Master','MPhil','PhD','Other']})}
-      ${fld({label:'Name/Title', ur:'نام', icon:'title', id:'titleName', required:true, value:f.titleName, placeholder:'Select Title', onInput:'updateEducationForm'})}
-      ${fld({label:'Institute', ur:'ادارہ', icon:'account_balance', id:'institute', required:true, value:f.institute, placeholder:'University/School Name', onInput:'updateEducationForm'})}
-    </div>
-    <div class="frow3">
-      ${selectFld({label:'Country', ur:'ملک', icon:'public', id:'country', required:true, value:f.country, onInput:'updateEducationForm', options:['','Pakistan','Other']})}
-      ${fld({label:'Major Subjects', ur:'مضمون', icon:'book', id:'major', required:true, value:f.major, placeholder:'Enter Major Subjects', onInput:'updateEducationForm'})}
-      ${fld({label:'From', ur:'تاریخ ابتدا', icon:'calendar_today', id:'fromDate', type:'date', required:true, value:f.fromDate, onInput:'updateEducationForm'})}
-    </div>
-    <div class="frow3">
-      ${fld({label:'To', ur:'تاریخ اختتام', icon:'event_available', id:'toDate', type:'date', value:f.toDate, disabled:f.continuing, onInput:'updateEducationForm'})}
-      ${fld({label:'Result Issuing Date', ur:'تاریخ اجراع', icon:'calendar_month', id:'resultDate', type:'date', required:true, value:f.resultDate, onInput:'updateEducationForm'})}
-      ${selectFld({label:'Grading Type', ur:'گریڈنگ', icon:'analytics', id:'grading', required:true, value:f.grading, onInput:'updateEducationForm', options:['','Marks','CGPA']})}
-    </div>
-    <label class="check-row"><input type="checkbox" ${f.continuing?'checked':''} onchange="updateEducationForm('continuing', this.checked)"> Continue Degree / جاری ڈگری</label>
-    ${f.grading==='Marks' ? `<div class="frow2">
-      ${fld({label:'Total Marks', ur:'کل نمبر', icon:'checklist', id:'totalMarks', type:'number', required:true, value:f.totalMarks, onInput:'updateEducationForm'})}
-      ${fld({label:'Obtained Marks', ur:'حاصل کردہ نمبر', icon:'task_alt', id:'obtainedMarks', type:'number', required:true, value:f.obtainedMarks, onInput:'updateEducationForm'})}
-    </div>` : ''}
-    ${f.grading==='CGPA' ? `<div class="frow2">
-      ${fld({label:'Total CGPA', ur:'کل سی جی پی اے', icon:'functions', id:'totalCgpa', type:'number', required:true, value:f.totalCgpa, placeholder:'e.g. 4.0', onInput:'updateEducationForm'})}
-      ${fld({label:'Obtained GPA', ur:'حاصل کردہ جی پی اے', icon:'trending_up', id:'obtainedGpa', type:'number', required:true, value:f.obtainedGpa, placeholder:'e.g. 3.7', onInput:'updateEducationForm'})}
-    </div>` : ''}
-    <div class="frow2">
-      ${fileFld({label:'Degree Copy', ur:'ڈگری', icon:'description', id:'degreeCopy', required:true, file:ed.formFiles.degreeCopy, onChange:'onEducationFile', onView:'viewEducationFile'})}
-      ${fileFld({label:'Other documents', ur:'مزید ڈاکومنٹ', icon:'attach_file', id:'otherDocs', file:ed.formFiles.otherDocs, onChange:'onEducationFile', onView:'viewEducationFile'})}
-    </div>
-    <div class="field-err" id="eduFormErr" style="margin-bottom:12px"></div>
-    <button class="btn-continue" type="button" onclick="saveEducation()">Save Education</button>
-
-    <section class="section" style="margin-top:24px">
+    <section class="section">
+      <div class="shead">
+        <div class="icbox"><span class="material-symbols-outlined">school</span></div>
+        <div><h2>${ed.editingIndex!==null ? 'Edit Education Entry' : 'Add Education Entry'}</h2><p>Fill in one qualification, then save it below.</p></div>
+      </div>
       <div class="sbody">
-        <div class="edu-table-head">Education Details</div>
+        <div class="frow3">
+          ${selectFld({label:'Education', ur:'تعلیم', icon:'school', id:'level', required:true, value:f.level, onInput:'updateEducationForm', options:['','Matric','Intermediate','Bachelor','Master','MPhil','PhD','Other']})}
+          ${fld({label:'Name/Title', ur:'نام', icon:'title', id:'titleName', required:true, value:f.titleName, placeholder:'Select Title', onInput:'updateEducationForm'})}
+          ${fld({label:'Institute', ur:'ادارہ', icon:'account_balance', id:'institute', required:true, value:f.institute, placeholder:'University/School Name', onInput:'updateEducationForm'})}
+        </div>
+        <div class="frow3">
+          ${selectFld({label:'Country', ur:'ملک', icon:'public', id:'country', required:true, value:f.country, onInput:'updateEducationForm', options:['','Pakistan','Other']})}
+          ${fld({label:'Major Subjects', ur:'مضمون', icon:'book', id:'major', required:true, value:f.major, placeholder:'Enter Major Subjects', onInput:'updateEducationForm'})}
+          ${fld({label:'From', ur:'تاریخ ابتدا', icon:'calendar_today', id:'fromDate', type:'date', required:true, value:f.fromDate, onInput:'updateEducationForm'})}
+        </div>
+        <div class="frow3">
+          ${fld({label:'To', ur:'تاریخ اختتام', icon:'event_available', id:'toDate', type:'date', value:f.toDate, disabled:f.continuing, onInput:'updateEducationForm'})}
+          ${fld({label:'Result Issuing Date', ur:'تاریخ اجراع', icon:'calendar_month', id:'resultDate', type:'date', required:true, value:f.resultDate, onInput:'updateEducationForm'})}
+          ${selectFld({label:'Grading Type', ur:'گریڈنگ', icon:'analytics', id:'grading', required:true, value:f.grading, onInput:'updateEducationForm', options:['','Marks','CGPA']})}
+        </div>
+        <label class="check-row"><input type="checkbox" ${f.continuing?'checked':''} onchange="updateEducationForm('continuing', this.checked)"> Continue Degree / جاری ڈگری</label>
+        ${f.grading==='Marks' ? `<div class="frow2">
+          ${fld({label:'Total Marks', ur:'کل نمبر', icon:'checklist', id:'totalMarks', type:'number', required:true, value:f.totalMarks, onInput:'updateEducationForm'})}
+          ${fld({label:'Obtained Marks', ur:'حاصل کردہ نمبر', icon:'task_alt', id:'obtainedMarks', type:'number', required:true, value:f.obtainedMarks, onInput:'updateEducationForm'})}
+        </div>` : ''}
+        ${f.grading==='CGPA' ? `<div class="frow2">
+          ${fld({label:'Total CGPA', ur:'کل سی جی پی اے', icon:'functions', id:'totalCgpa', type:'number', required:true, value:f.totalCgpa, placeholder:'e.g. 4.0', onInput:'updateEducationForm'})}
+          ${fld({label:'Obtained GPA', ur:'حاصل کردہ جی پی اے', icon:'trending_up', id:'obtainedGpa', type:'number', required:true, value:f.obtainedGpa, placeholder:'e.g. 3.7', onInput:'updateEducationForm'})}
+        </div>` : ''}
+        <div class="frow2">
+          ${fileFld({label:'Degree Copy', ur:'ڈگری', icon:'description', id:'degreeCopy', required:true, file:ed.formFiles.degreeCopy, onChange:'onEducationFile', onView:'viewEducationFile'})}
+          ${fileFld({label:'Other documents', ur:'مزید ڈاکومنٹ', icon:'attach_file', id:'otherDocs', file:ed.formFiles.otherDocs, onChange:'onEducationFile', onView:'viewEducationFile'})}
+        </div>
+        <div class="field-err" id="eduFormErr" style="margin-bottom:12px"></div>
+        <button class="btn-continue" type="button" onclick="saveEducation()">Save Education</button>
+      </div>
+    </section>
+
+    <section class="section" style="margin-top:20px">
+      <div class="shead">
+        <div class="icbox"><span class="material-symbols-outlined">table_view</span></div>
+        <div><h2>Education Details</h2><p>All qualifications you've saved so far.</p></div>
+      </div>
+      <div class="sbody">
         ${ed.list.length===0 ? `<div class="edu-empty">No education details added yet.</div>` : `
         <div class="edu-table-scroll">
         <table class="edu-table">
