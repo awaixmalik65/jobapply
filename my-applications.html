@@ -127,7 +127,7 @@
     <a href="my-applications.html" class="active">My Applications</a>
     <a href="profile-overview.html">Profile Overview</a>
   </div>
-  <div class="nav-right"><button class="btn-login">Log in</button><button class="btn-signup">Sign up</button></div>
+  <div class="nav-right"><button class="btn-login" onclick="location.href='login.html'">Log in</button><button class="btn-signup" onclick="location.href='signup.html'">Sign up</button></div>
 </div></nav>
 
 <div class="wrap">
@@ -560,7 +560,6 @@ function openJobModal(jobId){
       <div class="chips">
         <span class="chip">📍 ${job.location}, ${job.city}</span>
         <span class="chip">💼 ${job.type}</span>
-        <span class="chip">💰 ${job.salary}</span>
         <span class="chip">⏳ Apply by ${job.closing}</span>
       </div>
     </div>
