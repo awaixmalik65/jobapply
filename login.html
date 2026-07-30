@@ -34,6 +34,18 @@
   .btn-login:hover{border-color:#fff}
   .btn-signup{height:38px;padding:0 18px;border:0;border-radius:9px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
   .btn-signup:hover{background:var(--brand-dark)}
+  .menu-toggle{display:none;border:0;background:none;cursor:pointer;color:#fff;padding:6px;margin-left:6px}
+  .mobile-menu{display:none;flex-direction:column;background:rgba(15,23,41,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.12)}
+  .mobile-menu a{padding:12px 24px;font-size:14px;font-weight:600;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.08)}
+  .mobile-menu a:hover{color:#fff}
+  .mobile-menu .mm-actions{display:flex;gap:10px;padding:14px 24px}
+  .mobile-menu .mm-actions button{flex:1;height:42px;border-radius:10px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  @media(max-width:960px){
+    .nav-links{display:none}
+    .nav-right .btn-login,.nav-right .btn-signup{display:none}
+    .menu-toggle{display:flex;align-items:center;justify-content:center}
+    .mobile-menu.open{display:flex}
+  }
 
   .auth-page{min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center;padding:32px 20px}
 
@@ -73,16 +85,32 @@
 <div class="auth-bg"></div>
 <div class="auth-overlay"></div>
 
-<nav><div class="nav-inner">
-  <div class="logo"><span>PKLI&amp;RC Careers Portal</span></div>
-  <div class="nav-links">
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span>PKLI&amp;RC Careers Portal</span></div>
+    <div class="nav-links">
+      <a href="index.html">Find Jobs</a>
+      <a href="profile-builder.html">Profile Builder</a>
+      <a href="my-applications.html">My Applications</a>
+      <a href="profile-overview.html">Profile Overview</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-signup" onclick="location.href='signup.html'">Sign up</button>
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
     <a href="index.html">Find Jobs</a>
     <a href="profile-builder.html">Profile Builder</a>
     <a href="my-applications.html">My Applications</a>
     <a href="profile-overview.html">Profile Overview</a>
+    <div class="mm-actions">
+      <button class="btn-signup" onclick="location.href='signup.html'">Sign up</button>
+    </div>
   </div>
-  <div class="nav-right"><button class="btn-signup" onclick="location.href='signup.html'">Sign up</button></div>
-</div></nav>
+</nav>
 
 <div class="auth-page">
   <div class="auth-card">
@@ -116,6 +144,14 @@
 </div>
 
 <script>
+function toggleMobileMenu(){
+  const menu=document.getElementById('mobileMenu');
+  const open=menu.classList.toggle('open');
+  document.getElementById('menuToggle').innerHTML = open
+    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>`
+    : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>`;
+}
+
 function togglePass(id, icon){
   const input = document.getElementById(id);
   const show = input.type === 'password';

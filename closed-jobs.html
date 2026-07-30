@@ -30,11 +30,22 @@
   .nav-links a:hover{color:var(--brand)}
   .nav-links a.active{color:var(--ink);font-weight:700;border-bottom-color:var(--brand)}
   .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .menu-toggle{display:none;border:0;background:none;cursor:pointer;color:var(--ink);padding:6px;margin-left:6px}
+  .mobile-menu{display:none;flex-direction:column;background:var(--card);border-bottom:1px solid var(--line)}
+  .mobile-menu a{padding:12px 24px;font-size:14.5px;font-weight:600;color:#475569;border-bottom:1px solid var(--line)}
+  .mobile-menu a.active{color:var(--brand)}
+  .mobile-menu .mm-actions{display:flex;gap:10px;padding:14px 24px}
+  .mobile-menu .mm-actions button{flex:1;height:42px;border-radius:10px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
   .btn-login{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
   .btn-login:hover{border-color:#cbd5e1}
   .btn-signup{height:40px;padding:0 20px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
   .btn-signup:hover{background:var(--brand-dark)}
-  @media(max-width:960px){ .nav-links{display:none} }
+  @media(max-width:960px){
+    .nav-links{display:none}
+    .nav-right .btn-login,.nav-right .btn-signup{display:none}
+    .menu-toggle{display:flex;align-items:center;justify-content:center}
+    .mobile-menu.open{display:flex}
+  }
 
   /* Page head */
   .page-head{margin:26px 0 14px}
@@ -84,16 +95,34 @@
 <body>
 
 <!-- NAV -->
-<nav><div class="wrap nav-inner">
-  <div class="logo"><span class="logo-mark">◆</span><span>PKLI&amp;RC<small>Careers Portal</small></span></div>
-  <div class="nav-links">
+<nav>
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="logo-mark">◆</span><span>PKLI&amp;RC<small>Careers Portal</small></span></div>
+    <div class="nav-links">
+      <a href="index.html">Find Jobs</a>
+      <a href="profile-builder.html">Profile Builder</a>
+      <a href="my-applications.html">My Applications</a>
+      <a href="profile-overview.html">Profile Overview</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-login" onclick="location.href='login.html'">Log in</button>
+      <button class="btn-signup" onclick="location.href='signup.html'">Sign up</button>
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
     <a href="index.html">Find Jobs</a>
     <a href="profile-builder.html">Profile Builder</a>
     <a href="my-applications.html">My Applications</a>
     <a href="profile-overview.html">Profile Overview</a>
+    <div class="mm-actions">
+      <button class="btn-login" onclick="location.href='login.html'">Log in</button>
+      <button class="btn-signup" onclick="location.href='signup.html'">Sign up</button>
+    </div>
   </div>
-  <div class="nav-right"><button class="btn-login" onclick="location.href='login.html'">Log in</button><button class="btn-signup" onclick="location.href='signup.html'">Sign up</button></div>
-</div></nav>
+</nav>
 
 <div class="wrap">
 
@@ -160,6 +189,14 @@ function applyFilters(){
 }
 function resetFilters(){ document.getElementById('q').value=''; document.getElementById('fLoc').value=''; applyFilters(); }
 function viewAd(pdf){ window.open(pdf,'_blank'); }
+
+function toggleMobileMenu(){
+  const menu=document.getElementById('mobileMenu');
+  const open=menu.classList.toggle('open');
+  document.getElementById('menuToggle').innerHTML = open
+    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>`
+    : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>`;
+}
 
 applyFilters();
 </script>
