@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Overview — PKLI Careers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1729;--muted:#64748b;--line:#e7ebf2;--bg:#f5f7fb;--card:#fff;
+    --brand:#2563eb;--brand-dark:#1d4ed8;--brand-soft:#eff4ff;
+    --green:#16a34a;--green-soft:#f0fdf4;--red:#dc2626;--red-soft:#fef2f2;--amber:#f59e0b;--amber-soft:#fffbeb;
+    --violet:#7c3aed;--violet-soft:#f5f3ff;
+    --shadow:0 1px 2px rgba(15,23,41,.04),0 8px 24px rgba(15,23,41,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  button,input,select,textarea{font-family:inherit}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20;font-size:20px;vertical-align:middle}
+
+  /* Nav */
+  nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .nav-inner{display:flex;align-items:center;gap:36px;height:66px;max-width:1140px;margin:0 auto;padding:0 24px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#60a5fa);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+  .logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:1px}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:#475569}
+  .nav-links a{padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--brand)}
+  .nav-links a.active{color:var(--ink);font-weight:700;border-bottom-color:var(--brand)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .btn-login{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-login:hover{border-color:#cbd5e1}
+  .btn-signup{height:40px;padding:0 20px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-signup:hover{background:var(--brand-dark)}
+
+  .pb-head{margin-top:22px}
+  .pb-head h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .pb-head p{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:20px;overflow:hidden}
+  .section .sbody{padding:22px 24px}
+  .foot-space{height:50px}
+
+  .shead{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  .shead .icbox{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .shead h2{font-size:14.5px;font-weight:800;color:var(--ink)}
+  .shead p{font-size:11px;color:var(--muted);margin-top:2px}
+  .edit-btn{margin-left:auto;height:34px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:11.5px;display:flex;align-items:center;gap:5px;cursor:pointer;flex:none}
+  .edit-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+  .edit-btn .material-symbols-outlined{font-size:15px}
+
+  .snap-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 20px}
+  .snap-item label{display:block;font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+  .snap-item div.val{font-size:12px;color:#334155;font-weight:600}
+  .snap-docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .snap-doc{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:6px 12px;border-radius:8px;cursor:pointer}
+  .snap-doc:hover{background:#dbeafe}
+  .snap-doc .material-symbols-outlined{font-size:15px}
+  .snap-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
+  .snap-table th{text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding:6px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+  .snap-table td{padding:8px;border-bottom:1px solid var(--line);color:#334155;white-space:nowrap}
+  .snap-placeholder{font-size:11.5px;color:var(--muted);background:#f8fafc;border-radius:10px;padding:14px 16px;line-height:1.6}
+  .snap-entry{padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--line)}
+  .snap-entry:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+
+  .lightbox{position:fixed;inset:0;background:rgba(15,23,41,.75);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .lightbox-close{position:absolute;top:20px;right:24px;color:#fff;font-size:28px;cursor:pointer}
+
+  @media(max-width:960px){ .nav-links{display:none} }
+  @media(max-width:640px){ .snap-grid{grid-template-columns:1fr 1fr} .shead{flex-wrap:wrap} .edit-btn{margin-left:0} }
+  @media(max-width:420px){ .snap-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <div class="logo"><span class="logo-mark">◆</span><span>PKLI&amp;RC<small>Careers Portal</small></span></div>
+  <div class="nav-links">
+    <a href="index.html">Find Jobs</a>
+    <a href="profile-builder.html">Profile Builder</a>
+    <a href="my-applications.html">My Applications</a>
+    <a href="profile-overview.html" class="active">Profile Overview</a>
+  </div>
+  <div class="nav-right"><button class="btn-login">Log in</button><button class="btn-signup">Sign up</button></div>
+</div></nav>
+
+<div class="wrap">
+  <div class="pb-head">
+    <h1>Profile Overview</h1>
+    <p>Overview of the information saved in your candidate profile. Use Edit to jump straight to that step.</p>
+  </div>
+
+  <div id="overviewBody"></div>
+
+  <div class="foot-space"></div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+  <img id="lightboxImg" src="" alt="Preview">
+</div>
+
+<script>
+const DUMMY_DOC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="100%" height="100%" fill="#eef2f7"/><text x="50%" y="50%" font-size="18" text-anchor="middle" fill="#64748b" font-family="sans-serif">Sample Document</text></svg>');
+
+/* Dummy master profile — mirrors what a candidate would have saved across all Profile Builder steps */
+const profile = {
+  personal:{
+    firstName:'Muhammad Awais', lastName:'Ali', gender:'Male / مرد', fatherName:'Ashiq', husbandName:'',
+    dob:'1998-01-01', maritalStatus:'Married / شادی شدہ', cnic:'31202-6555555-5', cnicIssue:'2026-01-06', cnicExpiry:'2026-12-10',
+    religion:'Islam', country:'Pakistan', city:'Lodhran', email:'muhammadawaisali65@gmail.com', cell:'030-4933848', emergency:'030-0000000',
+    disability:'No', disabilityDetails:'', tempAddress:'Lahore', permAddress:'Lodhran, Punjab', objectives:'Detail-oriented finance professional seeking a challenging audit role.',
+    files:{ profilePic:{name:'profile.jpg', dataUrl:DUMMY_DOC}, idFront:{name:'id-front.jpg', dataUrl:DUMMY_DOC}, idBack:{name:'id-back.jpg', dataUrl:DUMMY_DOC} }
+  },
+  education:[
+    { level:'Bachelor', titleName:'BS Computer Science', institute:'University of the Punjab', country:'Pakistan',
+      major:'Computer Science', fromDate:'2016-09-01', toDate:'2020-06-30', continuing:false,
+      resultDate:'2020-08-15', grading:'CGPA', totalCgpa:'4.0', obtainedGpa:'3.7',
+      files:{ degreeCopy:{name:'bs-degree.pdf', dataUrl:DUMMY_DOC}, otherDocs:null } }
+  ],
+  experience:[
+    { title:'Senior Consultant', company:'ABC & Co. Chartered Accountants', expType:'Full-time', fromDate:'2020-01-01', toDate:'', present:true,
+      description:'Led internal audit engagements for banking and manufacturing clients; managed a team of 4 associates.',
+      letterFile:{name:'exp-letter-abc.pdf', dataUrl:DUMMY_DOC} },
+    { title:'Financial Analyst', company:'XYZ Bank Ltd.', expType:'Full-time', fromDate:'2018-06-01', toDate:'2019-12-31', present:false,
+      description:'Prepared monthly financial statements and variance analysis reports.',
+      letterFile:{name:'exp-letter-xyz.pdf', dataUrl:DUMMY_DOC} }
+  ],
+  noc:{ issuingOrg:'ABC & Co. Chartered Accountants', issuingAuthority:'HR Director', nocNumber:'NOC-2026-0451', issueDate:'2026-06-15', expiryDate:'2026-12-15',
+    employeeType:'Permanent', nocFile:{name:'noc-abc.pdf', dataUrl:DUMMY_DOC} },
+  licenses:[
+    { title:'ACCA Membership', licenseNumber:'ACCA-778812', institute:'Association of Chartered Certified Accountants', startDate:'2019-01-01', endDate:'2029-01-01',
+      notes:'Active member in good standing.', certFile:{name:'acca-membership.pdf', dataUrl:DUMMY_DOC} }
+  ],
+  training:[
+    { title:'Advanced Internal Audit Certification', institute:'Institute of Internal Auditors', startDate:'2022-03-01', endDate:'2022-03-15', validity:'2027-03-15',
+      notes:'Completed 40-hour advanced audit methodology workshop.', certFile:{name:'iia-cert.pdf', dataUrl:DUMMY_DOC} }
+  ],
+  references:[
+    { name:'Ahmed Raza', designation:'Audit Partner', company:'ABC & Co. Chartered Accountants', contact:'+92 300 1234567', email:'ahmed.raza@abc.com', relation:'Direct Supervisor' },
+    { name:'Sana Malik', designation:'Finance Manager', company:'XYZ Bank Ltd.', contact:'+92 321 7654321', email:'sana.malik@xyzbank.com', relation:'Former Manager' }
+  ],
+  preInterview:{ category:'Not Applicable', note:'MO Details apply to medical roles only — no pre-interview data required for this profile.' }
+};
+
+/* ---------------- SHARED RENDER HELPERS ---------------- */
+function snapItem(label, value){
+  return `<div class="snap-item"><label>${label}</label><div class="val">${value || '—'}</div></div>`;
+}
+
+function snapDoc(label, file){
+  if(!file) return '';
+  return `<div class="snap-doc" onclick="viewDoc('${file.dataUrl}')"><span class="material-symbols-outlined">visibility</span>${label}</div>`;
+}
+
+function snapEntries(list, renderFn){
+  if(!list || list.length===0) return `<div class="snap-placeholder">No details added yet.</div>`;
+  return list.map(x => `<div class="snap-entry">${renderFn(x)}</div>`).join('');
+}
+
+function viewDoc(dataUrl){
+  document.getElementById('lightboxImg').src = dataUrl;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox(e){
+  if(e.target.id==='lightbox' || e.target.classList.contains('lightbox-close')){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+
+/* ---------------- SECTION SHELL ---------------- */
+function sectionCard(opts){
+  const {icon, title, sub, step, bodyHtml} = opts;
+  return `<section class="section">
+    <div class="shead">
+      <div class="icbox"><span class="material-symbols-outlined">${icon}</span></div>
+      <div><h2>${title}</h2><p>${sub}</p></div>
+      <a class="edit-btn" href="profile-builder.html?step=${step}"><span class="material-symbols-outlined">edit</span>Edit</a>
+    </div>
+    <div class="sbody">${bodyHtml}</div>
+  </section>`;
+}
+
+/* ---------------- SECTION BODIES ---------------- */
+function personalBody(p){
+  return `
+    <div class="snap-grid">
+      ${snapItem('First Name', p.firstName)}
+      ${snapItem('Last Name', p.lastName)}
+      ${snapItem('Gender', p.gender)}
+      ${snapItem("Father's Name", p.fatherName)}
+      ${snapItem('DOB', p.dob)}
+      ${snapItem('Marital Status', p.maritalStatus)}
+      ${snapItem('CNIC', p.cnic)}
+      ${snapItem('CNIC Issue Date', p.cnicIssue)}
+      ${snapItem('CNIC Expiry', p.cnicExpiry)}
+      ${snapItem('Religion', p.religion)}
+      ${snapItem('Residing Country', p.country)}
+      ${snapItem('City', p.city)}
+      ${snapItem('Email', p.email)}
+      ${snapItem('Cell Phone', p.cell)}
+      ${snapItem('Emergency Number', p.emergency)}
+      ${snapItem('Disability', p.disability)}
+      ${snapItem('Temporary Address', p.tempAddress)}
+      ${snapItem('Permanent Address', p.permAddress)}
+    </div>
+    <div class="snap-item" style="margin-top:14px"><label>Objectives/Summary</label><div class="val" style="font-weight:500">${p.objectives || '—'}</div></div>
+    <div class="snap-docs">
+      ${snapDoc('Profile Picture', p.files.profilePic)}
+      ${snapDoc('ID Card (Front)', p.files.idFront)}
+      ${snapDoc('ID Card (Back)', p.files.idBack)}
+    </div>
+  `;
+}
+
+function educationBody(edu){
+  return `<div style="overflow-x:auto">
+    <table class="snap-table">
+      <thead><tr><th>Education</th><th>Name/Title</th><th>Institute</th><th>Country</th><th>Major</th><th>Duration</th><th>Grading</th><th>Score</th><th>Documents</th></tr></thead>
+      <tbody>
+        ${edu.map(e=>`<tr>
+          <td>${e.level}</td><td>${e.titleName}</td><td>${e.institute}</td><td>${e.country}</td><td>${e.major}</td>
+          <td>${e.fromDate} — ${e.continuing?'Present':e.toDate}</td>
+          <td>${e.grading}</td>
+          <td>${e.grading==='Marks' ? `${e.obtainedMarks}/${e.totalMarks}` : `${e.obtainedGpa}/${e.totalCgpa}`}</td>
+          <td>${[snapDoc('Degree Copy', e.files.degreeCopy), snapDoc('Other Docs', e.files.otherDocs)].join('') || '—'}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function experienceBody(list){
+  return snapEntries(list, x => `
+    <div class="snap-grid">
+      ${snapItem('Title', x.title)}
+      ${snapItem('Company', x.company)}
+      ${snapItem('Experience Type', x.expType)}
+      ${snapItem('From', x.fromDate)}
+      ${snapItem('To', x.present ? 'Present' : x.toDate)}
+    </div>
+    <div class="snap-item" style="margin-top:12px"><label>Description</label><div class="val" style="font-weight:500">${x.description || '—'}</div></div>
+    <div class="snap-docs">${snapDoc('Experience Letter', x.letterFile)}</div>
+  `);
+}
+
+function nocBody(noc){
+  return `
+    <div class="snap-grid">
+      ${snapItem('Issuing Organization', noc.issuingOrg)}
+      ${snapItem('Issuing Authority', noc.issuingAuthority)}
+      ${snapItem('NOC Number', noc.nocNumber)}
+      ${snapItem('Issue Date', noc.issueDate)}
+      ${snapItem('Expiry Date', noc.expiryDate)}
+      ${snapItem('Employee Type', noc.employeeType)}
+    </div>
+    <div class="snap-docs">${snapDoc('NOC Upload', noc.nocFile)}</div>
+  `;
+}
+
+function licensesBody(list){
+  return snapEntries(list, x => `
+    <div class="snap-grid">
+      ${snapItem('Title', x.title)}
+      ${snapItem('License Number', x.licenseNumber)}
+      ${snapItem('Institute', x.institute)}
+      ${snapItem('Start Date', x.startDate)}
+      ${snapItem('End Date', x.endDate)}
+    </div>
+    <div class="snap-item" style="margin-top:12px"><label>Notes</label><div class="val" style="font-weight:500">${x.notes || '—'}</div></div>
+    <div class="snap-docs">${snapDoc('Certificate', x.certFile)}</div>
+  `);
+}
+
+function trainingBody(list){
+  return snapEntries(list, x => `
+    <div class="snap-grid">
+      ${snapItem('Title', x.title)}
+      ${snapItem('Institute', x.institute)}
+      ${snapItem('Start Date', x.startDate)}
+      ${snapItem('End Date', x.endDate)}
+      ${snapItem('Validity', x.validity)}
+    </div>
+    <div class="snap-item" style="margin-top:12px"><label>Notes</label><div class="val" style="font-weight:500">${x.notes || '—'}</div></div>
+    <div class="snap-docs">${snapDoc('Certificate', x.certFile)}</div>
+  `);
+}
+
+function referencesBody(list){
+  return snapEntries(list, x => `
+    <div class="snap-grid">
+      ${snapItem('Name', x.name)}
+      ${snapItem('Designation', x.designation)}
+      ${snapItem('Company', x.company)}
+      ${snapItem('Contact Number', x.contact)}
+      ${snapItem('Email', x.email)}
+      ${snapItem('Relation', x.relation)}
+    </div>
+  `);
+}
+
+function preInterviewBody(pi){
+  if(!pi || pi.category==='Not Applicable'){
+    return `<div class="snap-placeholder">${pi ? pi.note : 'No pre-interview details recorded yet.'}</div>`;
+  }
+  const pos = pi.positions && pi.positions[0];
+  return `
+    <div class="snap-item" style="margin-bottom:14px"><label>Details Category</label><div class="val">${pi.category}</div></div>
+    <div class="snap-grid">
+      ${snapItem('Foreign Graduate?', pi.foreignGraduate)}
+      ${snapItem('PKLI Experience?', pi.pkliExperience)}
+    </div>
+    <div class="snap-item" style="margin:16px 0 8px"><label>Academic Performance (MBBS)</label></div>
+    <div style="overflow-x:auto">
+    <table class="snap-table">
+      <thead><tr><th>Prof Year</th><th>Marks Obtained</th><th>Total Marks</th><th>Attempts</th><th>Document</th></tr></thead>
+      <tbody>
+        ${pi.academic.map(a=>`<tr>
+          <td>${a.year}</td><td>${a.obtained}</td><td>${a.total}</td><td>${a.attempts}</td>
+          <td>${snapDoc('View Doc', a.doc)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>
+    <div class="snap-grid" style="margin-top:16px">
+      ${snapItem('Part 1 FCPS / MD / MS Exam', pi.part1Exam.taken)}
+      ${snapItem('Exam Date(s)', pi.part1Exam.dates)}
+    </div>
+    <div class="snap-docs">${snapDoc('Exam Attachment', pi.part1Exam.attachment)}</div>
+    <div class="snap-grid" style="margin-top:16px">
+      ${snapItem('Position Achieved?', pos ? pos.achieved : 'No')}
+      ${pos ? snapItem('Position Year', pos.year) : ''}
+      ${pos ? snapItem('Position', pos.position) : ''}
+    </div>
+    ${pos ? `<div class="snap-docs">${snapDoc('Position Proof', pos.proof)}</div>` : ''}
+    <div class="snap-item" style="margin:16px 0 8px"><label>Research Paper Published?</label><div class="val">${pi.research.published}</div></div>
+    ${pi.research.published==='Yes' ? `<div class="snap-grid">
+      ${snapItem('Research Author', pi.research.author)}
+      ${snapItem('Research Title', pi.research.title)}
+      ${snapItem('Research Link', `<a href="${pi.research.link}" target="_blank" rel="noopener" style="color:var(--brand)">${pi.research.link}</a>`)}
+      ${snapItem('Author Position', pi.research.authorPosition)}
+    </div>` : ''}
+  `;
+}
+
+/* ---------------- RENDER PAGE ---------------- */
+function renderOverview(){
+  document.getElementById('overviewBody').innerHTML = [
+    sectionCard({icon:'badge', title:'Personal Info', sub:'Basic & contact details', step:1, bodyHtml:personalBody(profile.personal)}),
+    sectionCard({icon:'school', title:'Education', sub:'Academic qualifications', step:2, bodyHtml:educationBody(profile.education)}),
+    sectionCard({icon:'work_history', title:'Experience', sub:'Work history', step:3, bodyHtml:experienceBody(profile.experience)}),
+    sectionCard({icon:'description', title:'NOC', sub:'No objection certificate', step:4, bodyHtml:nocBody(profile.noc)}),
+    sectionCard({icon:'workspace_premium', title:'Licenses', sub:'Professional licenses', step:5, bodyHtml:licensesBody(profile.licenses)}),
+    sectionCard({icon:'military_tech', title:'Training/Certificates', sub:'Trainings & certifications', step:6, bodyHtml:trainingBody(profile.training)}),
+    sectionCard({icon:'groups', title:'References', sub:'Professional references', step:7, bodyHtml:referencesBody(profile.references)}),
+    sectionCard({icon:'event_available', title:'Pre Interview', sub:'Role-specific details', step:8, bodyHtml:preInterviewBody(profile.preInterview)}),
+  ].join('<div style="height:20px"></div>');
+}
+
+renderOverview();
+</script>
+</body>
+</html>

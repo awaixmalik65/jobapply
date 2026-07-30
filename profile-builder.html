@@ -140,7 +140,7 @@
     <a href="index.html">Find Jobs</a>
     <a href="profile-builder.html" class="active">Profile Builder</a>
     <a href="my-applications.html">My Applications</a>
-    <a href="#">Profile Overview</a>
+    <a href="profile-overview.html">Profile Overview</a>
   </div>
   <div class="nav-right"><button class="btn-login">Log in</button><button class="btn-signup">Sign up</button></div>
 </div></nav>
@@ -256,6 +256,9 @@ function renderStepBody(){
   else if(state.currentStep===2){ body.innerHTML = educationTemplate(); }
   else { body.innerHTML = placeholderTemplate(STEPS[state.currentStep-1]); }
 }
+
+const requestedStep = Number(new URLSearchParams(location.search).get('step'));
+if(requestedStep >= 1 && requestedStep <= STEPS.length){ state.currentStep = requestedStep; }
 
 renderStepper();
 renderStepBody();
