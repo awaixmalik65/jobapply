@@ -74,7 +74,37 @@
 
   /* STEPPER-CSS-MARKER (Task 2 inserts stepper styles above this line) */
 
+  .fld{margin-bottom:16px}
+  .fld label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:7px}
+  .fld .req{color:var(--red)}
+  .lbl-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:15px;font-weight:600;direction:rtl;unicode-bidi:isolate}
+  .fld .inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;height:46px;padding:0 14px;background:#fff}
+  .fld .inp .material-symbols-outlined{font-size:19px;color:var(--muted);margin-right:8px;flex:none}
+  .fld .inp input,.fld .inp select{border:0;outline:0;flex:1;font-size:14px;background:transparent;color:var(--ink)}
+  .fld .inp select{appearance:none}
+  .fld .inp:focus-within{border-color:var(--brand)}
+  .fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink);resize:vertical;min-height:90px;font-family:inherit}
+  .fld textarea:focus{outline:0;border-color:var(--brand)}
+  .frow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field-err{font-size:11px;color:var(--red);margin-top:6px;font-weight:600}
+
   /* FORM-CSS-MARKER (Task 3 inserts form field styles above this line) */
+
+  .drop{border:1.5px dashed #cbd5e1;border-radius:12px;padding:20px 14px;text-align:center;cursor:pointer;transition:.15s;background:#fafbfc}
+  .drop:hover{border-color:var(--brand);background:var(--brand-soft)}
+  .drop.filled{border-color:#86efac;background:var(--green-soft)}
+  .drop .di{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 9px}
+  .drop.filled .di{background:#dcfce7;color:var(--green)}
+  .drop .dtxt{font-size:12.5px;font-weight:700}
+  .drop.filled .dtxt{color:#166534}
+  .drop-meta{font-size:11px;color:var(--muted);margin-top:8px}
+  .view-link{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--brand);margin-top:8px;cursor:pointer;justify-content:center}
+  .view-link .material-symbols-outlined{font-size:16px}
+
+  .lightbox{position:fixed;inset:0;background:rgba(15,23,41,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .lightbox-close{position:absolute;top:20px;right:24px;color:#fff;font-size:28px;cursor:pointer}
 
   /* FILE-CSS-MARKER (Task 3 inserts file upload + lightbox styles above this line) */
 
@@ -115,6 +145,11 @@
   </section>
 
   <div class="foot-space"></div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+  <img id="lightboxImg" src="" alt="Preview">
 </div>
 
 <script>
@@ -202,6 +237,114 @@ function renderStepBody(){
 
 renderStepper();
 renderStepBody();
+
+function fld(opts){
+  const {label, ur, icon, id, type='text', required=false, value='', placeholder=''} = opts;
+  return `<div class="fld">
+    <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
+    <div class="inp"><span class="material-symbols-outlined">${icon}</span><input type="${type}" id="${id}" value="${value}" placeholder="${placeholder}" oninput="updatePersonal('${id}', this.value)"></div>
+  </div>`;
+}
+
+function selectFld(opts){
+  const {label, ur, icon, id, options, required=false} = opts;
+  return `<div class="fld">
+    <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
+    <div class="inp"><span class="material-symbols-outlined">${icon}</span>
+      <select id="${id}" onchange="updatePersonal('${id}', this.value)">
+        ${options.map(o=>`<option value="${o}" ${state.personal[id]===o?'selected':''}>${o||'Select...'}</option>`).join('')}
+      </select>
+    </div>
+  </div>`;
+}
+
+function fileFld(opts){
+  const {label, ur, icon, id, required=false} = opts;
+  const f = state.personal.files[id];
+  return `<div class="fld">
+    <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
+    <div class="drop ${f?'filled':''}" onclick="document.getElementById('file_${id}').click()">
+      <div class="di"><span class="material-symbols-outlined">${icon||'description'}</span></div>
+      <div class="dtxt">${f? '✓ '+f.name : 'No file chosen'}</div>
+    </div>
+    <div class="drop-meta">Max file size allowed: 300 KB</div>
+    <div class="field-err" id="err_${id}"></div>
+    <input type="file" id="file_${id}" accept="image/*" style="display:none" onchange="onPersonalFile(event,'${id}')">
+    ${f?`<div class="view-link" onclick="viewSaved('${id}')"><span class="material-symbols-outlined">visibility</span> View Saved Image</div>`:''}
+  </div>`;
+}
+
+function textareaFld(opts){
+  const {label, ur, icon, id, required=false, placeholder=''} = opts;
+  return `<div class="fld">
+    <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
+    <div style="display:flex;align-items:flex-start;gap:8px">
+      <span class="material-symbols-outlined" style="color:var(--muted);margin-top:12px">${icon}</span>
+      <textarea id="${id}" placeholder="${placeholder}" oninput="updatePersonal('${id}', this.value)">${state.personal[id]||''}</textarea>
+    </div>
+  </div>`;
+}
+
+function updatePersonal(id, value){
+  state.personal[id] = value;
+  if(id==='disability'){ renderStepBody(); }
+}
+
+function onPersonalFile(e, id){
+  const file = e.target.files[0];
+  const errEl = document.getElementById('err_'+id);
+  errEl.textContent = '';
+  if(!file) return;
+  if(file.size > 300*1024){ errEl.textContent = 'File exceeds 300 KB limit.'; e.target.value=''; return; }
+  if(!file.type.startsWith('image/')){ errEl.textContent = 'Please upload an image file.'; e.target.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{ state.personal.files[id] = {name:file.name, dataUrl:reader.result}; renderStepBody(); };
+  reader.readAsDataURL(file);
+}
+
+function viewSaved(id){
+  const f = state.personal.files[id];
+  if(!f) return;
+  document.getElementById('lightboxImg').src = f.dataUrl;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox(e){
+  if(e.target.id==='lightbox' || e.target.classList.contains('lightbox-close')){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+
+function personalInfoTemplate(){
+  const p = state.personal;
+  return `
+    ${fileFld({label:'Profile Picture', ur:'پروفائل تصویر', icon:'add_a_photo', id:'profilePic', required:true})}
+    <div class="frow2">
+      ${fld({label:"First Name", ur:'پہلا نام', icon:'badge', id:'firstName', required:true, value:p.firstName})}
+      ${fld({label:"Last Name", ur:'آخری نام', icon:'person', id:'lastName', required:true, value:p.lastName})}
+    </div>
+    <div class="frow2">
+      ${selectFld({label:'Gender', ur:'جنس', icon:'wc', id:'gender', options:['','Male / مرد','Female / خاتون','Other / دیگر']})}
+      ${fld({label:"Father's Name", ur:'والد کا نام', icon:'family_history', id:'fatherName', required:true, value:p.fatherName})}
+    </div>
+    <div class="frow2">
+      ${fld({label:'Husband Name', ur:'خاوند کا نام', icon:'person_heart', id:'husbandName', value:p.husbandName, placeholder:'N/A'})}
+      ${fld({label:'DOB', ur:'تاریخ پیدائیش', icon:'calendar_today', id:'dob', type:'date', required:true, value:p.dob})}
+    </div>
+    <div class="frow2">
+      ${selectFld({label:'Marital Status', ur:'ازدواجی حیثیت', icon:'loyalty', id:'maritalStatus', options:['','Single / غیر شادی شدہ','Married / شادی شدہ','Divorced / طلاق یافتہ','Widowed / بیوہ']})}
+      ${fld({label:'CNIC', ur:'شناختی کارڈ', icon:'id_card', id:'cnic', required:true, value:p.cnic, placeholder:'xxxxx-xxxxxxx-x'})}
+    </div>
+    <div class="frow2">
+      ${fld({label:'CNIC Issue Date', ur:'تاریخ اجراء', icon:'calendar_month', id:'cnicIssue', type:'date', required:true, value:p.cnicIssue})}
+      ${fld({label:'CNIC Expiry', ur:'تاریخ منسوخ', icon:'event_busy', id:'cnicExpiry', type:'date', required:true, value:p.cnicExpiry})}
+    </div>
+    <div class="frow2">
+      ${fileFld({label:'ID Card (Front)', ur:'شناختی کارڈ (سامنے)', icon:'badge', id:'idFront', required:true})}
+      ${fileFld({label:'ID Card (Back)', ur:'شناختی کارڈ (پیچھے)', icon:'badge', id:'idBack', required:true})}
+    </div>
+  `;
+}
 
 /* FORM-JS-MARKER (Task 3 & 4 insert field helpers, personalInfoTemplate, file handling, validatePersonal above this line) */
 </script>
