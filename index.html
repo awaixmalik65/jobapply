@@ -152,11 +152,38 @@
 
   .empty{padding:60px 24px;text-align:center;color:var(--muted);font-size:14px}
 
+  /* Pagination */
+  .pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;flex-wrap:wrap}
+  .page-btn{min-width:36px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+  .page-btn:hover:not(:disabled):not(.active){border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+  .page-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;cursor:default}
+  .page-btn:disabled{opacity:.4;cursor:not-allowed}
+  .page-btn.nav{padding:0 14px}
+
   @media(max-width:960px){
     .grid{grid-template-columns:1fr}.nav-links{display:none}
     .facts{grid-template-columns:1fr 1fr}.pw-body{grid-template-columns:1fr}
     .pw-col + .pw-col{border-left:0;border-top:1px dashed var(--line);padding-left:4px;padding-top:14px;margin-top:12px}
     .docs{grid-template-columns:1fr}.fsel{flex:1}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    .ads{grid-auto-columns:260px}
+    .frow{flex-direction:column;align-items:stretch}
+    .search,.fsel{min-width:0;width:100%}
+    .search-btn{width:100%}
+    .list-head{flex-direction:column;align-items:flex-start;gap:10px}
+    .d-hero{padding:20px 18px}
+    .d-hero .toprow{flex-direction:column}
+    .d-actions{width:100%}
+    .btn-apply{flex:1}
+    .d-body{padding:20px 18px}
+    .facts{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .page-btn{min-width:32px;height:32px;font-size:12px;padding:0 8px}
+    .pagination{gap:4px}
+    .jc-foot{flex-direction:column;align-items:flex-start;gap:4px}
   }
 </style>
 </head>
@@ -226,7 +253,7 @@
   </div>
 
   <div class="grid">
-    <aside><div id="list"></div></aside>
+    <aside><div id="list"></div><div class="pagination" id="pagination"></div></aside>
     <main class="detail" id="detail"></main>
   </div>
 </div>
@@ -295,16 +322,38 @@ function filtered(){
     (!loc||j.location===loc)&&(!dept||j.department===dept)&&(!sub||j.subDept===sub)&&
     (!q||j.title.toLowerCase().includes(q)||j.department.toLowerCase().includes(q)));
 }
-function applyFilters(){
+const PAGE_SIZE=4;
+let currentPage=1;
+function applyFilters(resetPage=true){
+  if(resetPage) currentPage=1;
   const items=filtered();
   const loc=document.getElementById('fLoc').value, dept=document.getElementById('fDept').value, sub=document.getElementById('fSub').value;
   const active=[loc,dept,sub].filter(Boolean);
   document.getElementById('resultLine').innerHTML=
     `<b>${items.length}</b> job${items.length!==1?'s':''} found`+
     (active.length?` in <b>${active.join(' › ')}</b> <span class="clr" onclick="resetFilters()">Clear ✕</span>`:'');
-  renderList(items);
+  const totalPages=Math.max(1,Math.ceil(items.length/PAGE_SIZE));
+  if(currentPage>totalPages) currentPage=totalPages;
+  const pageItems=items.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
+  renderList(pageItems);
+  renderPagination(totalPages);
   if(items.length){ if(!items.find(j=>j.id===selectedId)) select(items[0].id); }
   else { document.getElementById('detail').innerHTML=`<div class="empty">No jobs match these filters.</div>`; }
+}
+function renderPagination(totalPages){
+  const box=document.getElementById('pagination');
+  if(totalPages<=1){ box.innerHTML=''; return; }
+  let nums='';
+  for(let p=1;p<=totalPages;p++){ nums+=`<button class="page-btn ${p===currentPage?'active':''}" onclick="goToPage(${p})">${p}</button>`; }
+  box.innerHTML=
+    `<button class="page-btn nav" onclick="goToPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹ Prev</button>`+
+    nums+
+    `<button class="page-btn nav" onclick="goToPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>Next ›</button>`;
+}
+function goToPage(p){
+  currentPage=p;
+  applyFilters(false);
+  document.querySelector('.list-head').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function resetFilters(){
   document.getElementById('q').value=''; document.getElementById('fLoc').value='';
