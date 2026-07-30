@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Builder — PKLI Careers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1729;--muted:#64748b;--line:#e7ebf2;--bg:#f5f7fb;--card:#fff;
+    --brand:#2563eb;--brand-dark:#1d4ed8;--brand-soft:#eff4ff;
+    --green:#16a34a;--green-soft:#f0fdf4;--red:#dc2626;--red-soft:#fef2f2;--amber:#f59e0b;--amber-soft:#fffbeb;
+    --violet:#7c3aed;--violet-soft:#f5f3ff;
+    --shadow:0 1px 2px rgba(15,23,41,.04),0 8px 24px rgba(15,23,41,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  button,input,select,textarea{font-family:inherit}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20;font-size:20px;vertical-align:middle}
+
+  /* Nav */
+  nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .nav-inner{display:flex;align-items:center;gap:36px;height:66px;max-width:1140px;margin:0 auto;padding:0 24px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#60a5fa);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+  .logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:1px}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:#475569}
+  .nav-links a{padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--brand)}
+  .nav-links a.active{color:var(--ink);font-weight:700;border-bottom-color:var(--brand)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .btn-login{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#475569;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-login:hover{border-color:#cbd5e1}
+  .btn-signup{height:40px;padding:0 20px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn-signup:hover{background:var(--brand-dark)}
+
+  .pb-head{margin-top:22px}
+  .pb-head h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .pb-head p{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:20px;overflow:hidden}
+  .section .sbody{padding:22px 24px}
+
+  .foot-space{height:50px}
+
+  /* STEPPER-CSS-MARKER (Task 2 inserts stepper styles above this line) */
+
+  /* FORM-CSS-MARKER (Task 3 inserts form field styles above this line) */
+
+  /* FILE-CSS-MARKER (Task 3 inserts file upload + lightbox styles above this line) */
+
+  @media(max-width:960px){ .nav-links{display:none} }
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <div class="logo"><span class="logo-mark">◆</span><span>PKLI&amp;RC<small>Careers Portal</small></span></div>
+  <div class="nav-links">
+    <a href="index.html">Find Jobs</a>
+    <a href="profile-builder.html" class="active">Profile Builder</a>
+    <a href="#">My Applications</a>
+    <a href="#">Profile Overview</a>
+  </div>
+  <div class="nav-right"><button class="btn-login">Log in</button><button class="btn-signup">Sign up</button></div>
+</div></nav>
+
+<div class="wrap">
+  <div class="pb-head">
+    <h1>Build Your Profile</h1>
+    <p>Complete each step to create your full candidate profile.</p>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <section class="section" style="margin-top:20px">
+    <div class="sbody" id="stepBody"></div>
+    <div class="sbody" style="padding-top:0">
+      <div class="step-actions">
+        <button class="btn-back" id="btnBack" onclick="prevStep()">← Back</button>
+        <div style="flex:1"></div>
+        <div class="step-gate-msg" id="gateMsg"></div>
+        <button class="btn-continue" id="btnContinue" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot-space"></div>
+</div>
+
+<script>
+/* STEPPER-JS-MARKER (Task 2 inserts STEPS, state, renderStepper, goToStep, prevStep, nextStep, renderStepBody, placeholderTemplate above this line) */
+
+/* FORM-JS-MARKER (Task 3 & 4 insert field helpers, personalInfoTemplate, file handling, validatePersonal above this line) */
+
+function prevStep(){}
+function nextStep(){}
+
+document.getElementById('stepBody').innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted)">Loading…</div>';
+</script>
+</body>
+</html>
