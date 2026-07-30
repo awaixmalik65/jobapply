@@ -97,15 +97,11 @@
   .view-link{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--brand);margin-top:8px;cursor:pointer;justify-content:center}
   .view-link .material-symbols-outlined{font-size:15px}
 
-  .upload-row{display:flex;gap:12px;align-items:stretch}
-  .upload-row .drop{flex:0 1 40%}
-  .upload-preview{flex:1;min-width:0;height:auto;min-height:110px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow);border:1px solid var(--line)}
-  .upload-preview-empty{display:grid;place-items:center;background:#f1f5f9;color:var(--muted)}
+  .frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 
   .edu-form-head{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:14px}
   .check-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);cursor:pointer;margin:-6px 0 16px}
   .check-row input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
-  .edu-table-wrap{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
   .edu-table-head{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:12px}
   .edu-empty{font-size:12.5px;color:var(--muted);padding:20px;text-align:center;background:#f8fafc;border-radius:10px}
   .edu-table-scroll{overflow-x:auto}
@@ -124,7 +120,8 @@
   .lightbox-close{position:absolute;top:20px;right:24px;color:#fff;font-size:28px;cursor:pointer}
 
   @media(max-width:960px){ .nav-links{display:none} }
-  @media(max-width:640px){ .frow2{grid-template-columns:1fr} }
+  @media(max-width:640px){ .frow2{grid-template-columns:1fr} .frow3{grid-template-columns:1fr} }
+  @media(max-width:860px) and (min-width:641px){ .frow3{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -275,18 +272,14 @@ function selectFld(opts){
 }
 
 function fileFld(opts){
-  const {label, ur, icon, id, required=false, showPreview=false, file=null, onChange='onPersonalFile', onView='viewSaved'} = opts;
+  const {label, ur, icon, id, required=false, file=null, onChange='onPersonalFile', onView='viewSaved'} = opts;
   const f = file;
-  const dropHtml = `<div class="drop ${f?'filled':''}" onclick="document.getElementById('file_${id}').click()">
-      <div class="di"><span class="material-symbols-outlined">${icon||'description'}</span></div>
-      <div class="dtxt">${f? '✓ '+f.name : 'No file chosen'}</div>
-    </div>`;
-  const previewHtml = !showPreview ? '' : (f
-    ? `<img class="upload-preview" src="${f.dataUrl}" alt="Profile picture preview">`
-    : `<div class="upload-preview upload-preview-empty"><span class="material-symbols-outlined">person</span></div>`);
   return `<div class="fld">
     <label>${label} / <span class="lbl-ur">${ur}</span> ${required?'<span class="req">*</span>':''}</label>
-    <div class="${showPreview?'upload-row':''}">${dropHtml}${previewHtml}</div>
+    <div class="drop ${f?'filled':''}" onclick="document.getElementById('file_${id}').click()">
+      <div class="di"><span class="material-symbols-outlined">${icon||'description'}</span></div>
+      <div class="dtxt">${f? '✓ '+f.name : 'No file chosen'}</div>
+    </div>
     <div class="drop-meta">Max file size allowed: 300 KB</div>
     <div class="field-err" id="err_${id}"></div>
     <input type="file" id="file_${id}" accept="image/*" style="display:none" onchange="${onChange}(event,'${id}')">
@@ -348,7 +341,7 @@ function closeLightbox(e){
 function personalInfoTemplate(){
   const p = state.personal;
   return `
-    ${fileFld({label:'Profile Picture', ur:'پروفائل تصویر', icon:'add_a_photo', id:'profilePic', required:true, showPreview:true, file:p.files.profilePic})}
+    ${fileFld({label:'Profile Picture', ur:'پروفائل تصویر', icon:'add_a_photo', id:'profilePic', required:true, file:p.files.profilePic})}
     <div class="frow2">
       ${fld({label:"First Name", ur:'پہلا نام', icon:'badge', id:'firstName', required:true, value:p.firstName})}
       ${fld({label:"Last Name", ur:'آخری نام', icon:'person', id:'lastName', required:true, value:p.lastName})}
@@ -400,63 +393,60 @@ function educationTemplate(){
   const f = ed.form;
   return `
     <div class="edu-form-head">${ed.editingIndex!==null ? 'Edit Education Entry' : 'Add Education Entry'}</div>
-    <div class="frow2">
+    <div class="frow3">
       ${selectFld({label:'Education', ur:'تعلیم', icon:'school', id:'level', required:true, value:f.level, onInput:'updateEducationForm', options:['','Matric','Intermediate','Bachelor','Master','MPhil','PhD','Other']})}
       ${fld({label:'Name/Title', ur:'نام', icon:'title', id:'titleName', required:true, value:f.titleName, placeholder:'Select Title', onInput:'updateEducationForm'})}
-    </div>
-    <div class="frow2">
       ${fld({label:'Institute', ur:'ادارہ', icon:'account_balance', id:'institute', required:true, value:f.institute, placeholder:'University/School Name', onInput:'updateEducationForm'})}
+    </div>
+    <div class="frow3">
       ${selectFld({label:'Country', ur:'ملک', icon:'public', id:'country', required:true, value:f.country, onInput:'updateEducationForm', options:['','Pakistan','Other']})}
-    </div>
-    ${fld({label:'Major Subjects', ur:'مضمون', icon:'book', id:'major', required:true, value:f.major, placeholder:'Enter Major Subjects', onInput:'updateEducationForm'})}
-    <div class="frow2">
+      ${fld({label:'Major Subjects', ur:'مضمون', icon:'book', id:'major', required:true, value:f.major, placeholder:'Enter Major Subjects', onInput:'updateEducationForm'})}
       ${fld({label:'From', ur:'تاریخ ابتدا', icon:'calendar_today', id:'fromDate', type:'date', required:true, value:f.fromDate, onInput:'updateEducationForm'})}
-      ${fld({label:'To', ur:'تاریخ اختتام', icon:'event_available', id:'toDate', type:'date', value:f.toDate, disabled:f.continuing, onInput:'updateEducationForm'})}
     </div>
-    <label class="check-row"><input type="checkbox" ${f.continuing?'checked':''} onchange="updateEducationForm('continuing', this.checked)"> Continue Degree / جاری ڈگری</label>
-    <div class="frow2">
+    <div class="frow3">
+      ${fld({label:'To', ur:'تاریخ اختتام', icon:'event_available', id:'toDate', type:'date', value:f.toDate, disabled:f.continuing, onInput:'updateEducationForm'})}
       ${fld({label:'Result Issuing Date', ur:'تاریخ اجراع', icon:'calendar_month', id:'resultDate', type:'date', required:true, value:f.resultDate, onInput:'updateEducationForm'})}
       ${selectFld({label:'Grading Type', ur:'گریڈنگ', icon:'analytics', id:'grading', required:true, value:f.grading, onInput:'updateEducationForm', options:['','CGPA','Percentage','Division','Grade']})}
     </div>
+    <label class="check-row"><input type="checkbox" ${f.continuing?'checked':''} onchange="updateEducationForm('continuing', this.checked)"> Continue Degree / جاری ڈگری</label>
     <div class="frow2">
       ${fileFld({label:'Degree Copy', ur:'ڈگری', icon:'description', id:'degreeCopy', required:true, file:ed.formFiles.degreeCopy, onChange:'onEducationFile', onView:'viewEducationFile'})}
       ${fileFld({label:'Other documents', ur:'مزید ڈاکومنٹ', icon:'attach_file', id:'otherDocs', file:ed.formFiles.otherDocs, onChange:'onEducationFile', onView:'viewEducationFile'})}
     </div>
     <div class="field-err" id="eduFormErr" style="margin-bottom:12px"></div>
-    <div style="display:flex;gap:10px">
-      <button class="btn-continue" type="button" onclick="saveEducation()">${ed.editingIndex!==null?'Update Entry':'Save Entry'}</button>
-      ${ed.editingIndex!==null ? `<button class="btn-back" type="button" onclick="cancelEditEducation()">Cancel</button>` : ''}
-    </div>
+    <button class="btn-continue" type="button" onclick="saveEducation()">Save Education</button>
 
-    <div class="edu-table-wrap">
-      <div class="edu-table-head">Saved Education Details</div>
-      ${ed.list.length===0 ? `<div class="edu-empty">No education details added yet.</div>` : `
-      <div class="edu-table-scroll">
-      <table class="edu-table">
-        <thead><tr>
-          <th>Education</th><th>Name/Title</th><th>Institute</th><th>Country</th><th>Major</th><th>Duration</th><th>Result Date</th><th>Grading</th><th>Degree Copy</th><th>Other Docs</th><th>Actions</th>
-        </tr></thead>
-        <tbody>
-          ${ed.list.map((e,i)=>`<tr>
-            <td>${e.level}</td>
-            <td>${e.titleName}</td>
-            <td>${e.institute}</td>
-            <td>${e.country}</td>
-            <td>${e.major}</td>
-            <td>${e.fromDate||''} — ${e.continuing?'Present':(e.toDate||'')}</td>
-            <td>${e.resultDate}</td>
-            <td>${e.grading}</td>
-            <td>${e.files.degreeCopy?`<span class="tbl-view" onclick="viewEducationEntryFile(${i},'degreeCopy')"><span class="material-symbols-outlined">visibility</span></span>`:'—'}</td>
-            <td>${e.files.otherDocs?`<span class="tbl-view" onclick="viewEducationEntryFile(${i},'otherDocs')"><span class="material-symbols-outlined">visibility</span></span>`:'—'}</td>
-            <td>
-              <span class="tbl-action" onclick="editEducation(${i})"><span class="material-symbols-outlined">edit</span></span>
-              <span class="tbl-action del" onclick="deleteEducation(${i})"><span class="material-symbols-outlined">delete</span></span>
-            </td>
-          </tr>`).join('')}
-        </tbody>
-      </table>
-      </div>`}
-    </div>
+    <section class="section" style="margin-top:24px">
+      <div class="sbody">
+        <div class="edu-table-head">Education Details</div>
+        ${ed.list.length===0 ? `<div class="edu-empty">No education details added yet.</div>` : `
+        <div class="edu-table-scroll">
+        <table class="edu-table">
+          <thead><tr>
+            <th>Education</th><th>Name/Title</th><th>Institute</th><th>Country</th><th>Major</th><th>Duration</th><th>Result Date</th><th>Grading</th><th>Degree Copy</th><th>Other Docs</th><th>Actions</th>
+          </tr></thead>
+          <tbody>
+            ${ed.list.map((e,i)=>`<tr>
+              <td>${e.level}</td>
+              <td>${e.titleName}</td>
+              <td>${e.institute}</td>
+              <td>${e.country}</td>
+              <td>${e.major}</td>
+              <td>${e.fromDate||''} — ${e.continuing?'Present':(e.toDate||'')}</td>
+              <td>${e.resultDate}</td>
+              <td>${e.grading}</td>
+              <td>${e.files.degreeCopy?`<span class="tbl-view" onclick="viewEducationEntryFile(${i},'degreeCopy')"><span class="material-symbols-outlined">visibility</span></span>`:'—'}</td>
+              <td>${e.files.otherDocs?`<span class="tbl-view" onclick="viewEducationEntryFile(${i},'otherDocs')"><span class="material-symbols-outlined">visibility</span></span>`:'—'}</td>
+              <td>
+                <span class="tbl-action" onclick="editEducation(${i})"><span class="material-symbols-outlined">edit</span></span>
+                <span class="tbl-action del" onclick="deleteEducation(${i})"><span class="material-symbols-outlined">delete</span></span>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        </div>`}
+      </div>
+    </section>
   `;
 }
 
@@ -532,13 +522,6 @@ function deleteEducation(i){
   if(!confirm('Delete this education entry?')) return;
   state.education.list.splice(i,1);
   if(state.education.editingIndex===i) state.education.editingIndex=null;
-  renderStepBody();
-}
-
-function cancelEditEducation(){
-  state.education.editingIndex = null;
-  state.education.form = emptyEducationForm();
-  state.education.formFiles = { degreeCopy:null, otherDocs:null };
   renderStepBody();
 }
 </script>
